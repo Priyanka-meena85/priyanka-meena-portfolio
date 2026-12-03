@@ -3,8 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <script>
-    /* System Configuration First: Clean any legacy locks so page always opens according to system */
-    try { localStorage.removeItem('theme'); } catch(e) {}
+    /* Restore saved theme preference before first paint; default to OS preference when unset */
+    try {
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      }
+    } catch(e) {}
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Priyanka Meena | Full-Stack Software Engineer</title>
@@ -36,18 +41,21 @@
       --background: #f5f0f6;
       --foreground: #2d2438;
       --primary: #8a5082;
+      --primary-rgb: 138, 80, 130;
+      --surface-tint: rgba(var(--primary-rgb), 0.08);
       --primary-light: #6f5f90;
-      --secondary: #758eb7;
+      --secondary: #5e79a6;
       --accent: #ff7b89;
-      --tertiary: #a5cad2;
+      --accent-text: #c9495a;
+      --tertiary: #7baab5;
       --card-bg: #ffffff;
-      --card-bg-hover: rgba(255, 255, 255, 0.95);
+      --card-bg-hover: rgba(255, 255, 255, 0.96);
       --card-border: #e0d5e3;
-      --text-muted: #6f5f90;
-      --bg-alt: rgba(255, 255, 255, 0.55);
-      --nav-bg: rgba(245, 240, 246, 0.88);
+      --text-muted: #5d5078;
+      --bg-alt: #ede5f0;
+      --nav-bg: rgba(245, 240, 246, 0.9);
       --input-bg: #ffffff;
-      --badge-bg: rgba(255, 255, 255, 0.92);
+      --badge-bg: rgba(255, 255, 255, 0.94);
       --modal-bg: #ffffff;
       --modal-overlay: rgba(45, 36, 56, 0.65);
       --logo-bg: linear-gradient(135deg, #4f355c, #6f5f90);
@@ -62,16 +70,19 @@
       --background: #0f0c15;
       --foreground: #f4eff7;
       --primary: #c27cb7;
-      --primary-light: #a695ce;
+      --primary-rgb: 194, 124, 183;
+      --surface-tint: rgba(194, 124, 183, 0.10);
+      --primary-light: #b6a6db;
       --secondary: #8ea8d3;
       --accent: #ff8e9b;
+      --accent-text: #ff98a4;
       --tertiary: #aed9e2;
       --card-bg: #181322;
       --card-bg-hover: #221b30;
       --card-border: #2e243c;
-      --text-muted: #a696bb;
-      --bg-alt: rgba(24, 19, 34, 0.65);
-      --nav-bg: rgba(15, 12, 21, 0.88);
+      --text-muted: #b3a4c7;
+      --bg-alt: rgba(24, 19, 34, 0.72);
+      --nav-bg: rgba(15, 12, 21, 0.9);
       --input-bg: #20192e;
       --badge-bg: rgba(24, 19, 34, 0.94);
       --modal-bg: #181322;
@@ -88,50 +99,28 @@
         --background: #0f0c15;
         --foreground: #f4eff7;
         --primary: #c27cb7;
-        --primary-light: #a695ce;
+        --primary-rgb: 194, 124, 183;
+        --surface-tint: rgba(194, 124, 183, 0.10);
+        --primary-light: #b6a6db;
         --secondary: #8ea8d3;
         --accent: #ff8e9b;
+        --accent-text: #ff98a4;
         --tertiary: #aed9e2;
         --card-bg: #181322;
         --card-bg-hover: #221b30;
         --card-border: #2e243c;
-        --text-muted: #a696bb;
-        --bg-alt: rgba(24, 19, 34, 0.65);
-        --nav-bg: rgba(15, 12, 21, 0.88);
+        --text-muted: #b3a4c7;
+        --bg-alt: rgba(24, 19, 34, 0.72);
+        --nav-bg: rgba(15, 12, 21, 0.9);
         --input-bg: #20192e;
         --badge-bg: rgba(24, 19, 34, 0.94);
         --modal-bg: #181322;
         --modal-overlay: rgba(6, 4, 10, 0.78);
-      --logo-bg: #181322;
+        --logo-bg: #181322;
         --shadow-sm: 0 4px 15px rgba(0, 0, 0, 0.35);
         --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.5);
         --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.65);
       }
-    }
-
-    /* Manual Override: Force Light Theme */
-    [data-theme="light"] {
-      --background: #f5f0f6 !important;
-      --foreground: #2d2438 !important;
-      --primary: #8a5082 !important;
-      --primary-light: #6f5f90 !important;
-      --secondary: #758eb7 !important;
-      --accent: #ff7b89 !important;
-      --tertiary: #a5cad2 !important;
-      --card-bg: #ffffff !important;
-      --card-bg-hover: rgba(255, 255, 255, 0.95) !important;
-      --card-border: #e0d5e3 !important;
-      --text-muted: #6f5f90 !important;
-      --bg-alt: rgba(255, 255, 255, 0.55) !important;
-      --nav-bg: rgba(245, 240, 246, 0.88) !important;
-      --input-bg: #ffffff !important;
-      --badge-bg: rgba(255, 255, 255, 0.92) !important;
-      --modal-bg: #ffffff !important;
-      --modal-overlay: rgba(45, 36, 56, 0.65) !important;
-      --logo-bg: linear-gradient(135deg, #4f355c, #6f5f90) !important;
-      --shadow-sm: 0 4px 15px rgba(45, 36, 56, 0.05) !important;
-      --shadow-md: 0 10px 30px rgba(45, 36, 56, 0.08) !important;
-      --shadow-lg: 0 20px 40px rgba(45, 36, 56, 0.12) !important;
     }
 
     *, *::before, *::after {
@@ -180,7 +169,7 @@
       width: 0%;
       z-index: 1000;
       transition: width 0.08s ease-out;
-      box-shadow: 0 0 10px rgba(138, 80, 130, 0.5);
+      box-shadow: 0 0 10px rgba(var(--primary-rgb), 0.5);
     }
 
     /* Container */
@@ -197,7 +186,7 @@
 
     /* Typography & Utilities */
     .gradient-text {
-      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, var(--accent) 100%);
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -233,7 +222,7 @@
       height: 24rem;
       background: var(--primary);
       filter: blur(128px);
-      opacity: 0.20;
+      opacity: 0.12;
     }
     .glow-secondary {
       bottom: 12%;
@@ -242,7 +231,7 @@
       height: 24rem;
       background: var(--secondary);
       filter: blur(128px);
-      opacity: 0.20;
+      opacity: 0.12;
     }
     .glow-accent {
       top: 50%;
@@ -251,17 +240,24 @@
       height: 16rem;
       background: var(--accent);
       filter: blur(100px);
-      opacity: 0.12;
+      opacity: 0.08;
       transform: translate(-50%, -50%);
+    }
+    [data-theme="dark"] .glow-primary,
+    [data-theme="dark"] .glow-secondary {
+      opacity: 0.20;
+    }
+    [data-theme="dark"] .glow-accent {
+      opacity: 0.12;
     }
 
     /* Keyframe Animations */
     @keyframes pulse-glow {
       0%, 100% {
-        box-shadow: 0 0 20px rgba(138, 80, 130, 0.3);
+        box-shadow: 0 0 20px rgba(var(--primary-rgb), 0.3);
       }
       50% {
-        box-shadow: 0 0 35px rgba(138, 80, 130, 0.65);
+        box-shadow: 0 0 35px rgba(var(--primary-rgb), 0.65);
       }
     }
 
@@ -308,7 +304,7 @@
       left: var(--mouse-x, -150px);
       width: 260px;
       height: 260px;
-      background: radial-gradient(circle, rgba(138, 80, 130, 0.15) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(var(--primary-rgb), 0.15) 0%, transparent 70%);
       transform: translate(-50%, -50%);
       pointer-events: none;
       opacity: 0;
@@ -357,12 +353,12 @@
       border-radius: 0.75rem;
       padding: 2px;
       background: linear-gradient(135deg, var(--primary), var(--accent), var(--secondary));
-      box-shadow: 0 4px 14px rgba(138, 80, 130, 0.22);
+      box-shadow: 0 4px 14px rgba(var(--primary-rgb), 0.22);
       transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
     .logo-container:hover .logo-badge {
       transform: translateY(-1px) scale(1.05);
-      box-shadow: 0 6px 20px rgba(138, 80, 130, 0.35);
+      box-shadow: 0 6px 20px rgba(var(--primary-rgb), 0.35);
     }
     .logo-box {
       width: 100%;
@@ -422,7 +418,7 @@
     .nav-item.active {
       color: var(--primary) !important;
       font-weight: 700;
-      background: rgba(138, 80, 130, 0.12);
+      background: rgba(var(--primary-rgb), 0.12);
     }
     /* ==========================================================
        THEME TOGGLE BUTTON STYLES
@@ -450,7 +446,7 @@
     .theme-toggle-btn:hover {
       transform: scale(1.08) rotate(12deg);
       border-color: var(--primary);
-      box-shadow: 0 4px 14px rgba(138, 80, 130, 0.25);
+      box-shadow: 0 4px 14px rgba(var(--primary-rgb), 0.25);
     }
     .theme-icon-sun, .theme-icon-moon {
       transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
@@ -647,12 +643,12 @@
       border-radius: 1.25rem;
       overflow: hidden;
       border: 4px solid var(--primary);
-      box-shadow: 0 25px 50px -12px rgba(138, 80, 130, 0.4);
+      box-shadow: 0 25px 50px -12px rgba(var(--primary-rgb), 0.4);
       transition: transform 0.4s ease, box-shadow 0.4s ease;
     }
     .hero-avatar:hover {
       transform: scale(1.02) rotate(-0.5deg);
-      box-shadow: 0 30px 60px -15px rgba(138, 80, 130, 0.55);
+      box-shadow: 0 30px 60px -15px rgba(var(--primary-rgb), 0.55);
     }
     @media (min-width: 768px) {
       .hero-avatar {
@@ -688,16 +684,21 @@
       color: var(--foreground);
       margin-bottom: 0.35rem;
     }
-    @media (min-width: 768px) {
-      .hero-hello {
-        font-size: 2.15rem;
-      }
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 0.65rem;
     }
     .hero-name {
       font-size: 2.35rem;
       font-weight: 800;
-      line-height: 1.15;
-      margin-bottom: 0.85rem;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin-bottom: 0.75rem;
     }
     @media (min-width: 768px) {
       .hero-name {
@@ -709,20 +710,18 @@
         font-size: 3.85rem;
       }
     }
-    .hero-role-wrapper {
-      font-size: 1.2rem;
+    .hero-positioning {
+      font-size: 1.15rem;
       font-weight: 700;
-      color: var(--text-muted);
-      margin-bottom: 1.5rem;
-      height: 2rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
+      color: var(--foreground);
+      line-height: 1.4;
+      margin-bottom: 1.15rem;
+      max-width: 44ch;
     }
-    @media (min-width: 1024px) {
-      .hero-role-wrapper {
-        justify-content: flex-start;
+    @media (max-width: 1023px) {
+      .hero-positioning {
+        margin-left: auto;
+        margin-right: auto;
       }
     }
     .hero-bullet {
@@ -766,7 +765,7 @@
       border-radius: 9999px;
       font-size: 0.85rem;
       font-weight: 600;
-      box-shadow: 0 6px 16px rgba(138, 80, 130, 0.22);
+      box-shadow: 0 6px 16px rgba(var(--primary-rgb), 0.22);
       display: inline-block;
       transition: transform 0.25s ease;
       cursor: default;
@@ -778,10 +777,10 @@
       background: linear-gradient(to right, var(--primary), var(--primary-light));
     }
     .pill-focused {
-      background: linear-gradient(to right, var(--secondary), var(--tertiary));
+      background: linear-gradient(to right, #4f6a96, #3d6f7b);
     }
     .pill-dedicated {
-      background: linear-gradient(to right, var(--accent), var(--primary));
+      background: linear-gradient(to right, #b64758, var(--primary));
     }
     .hero-actions {
       display: flex;
@@ -853,10 +852,13 @@
     }
     .bg-alt {
       background: var(--bg-alt);
+      border-top: 1px solid var(--card-border);
+      border-bottom: 1px solid var(--card-border);
     }
     .section-title {
       font-size: 2rem;
       font-weight: 700;
+      letter-spacing: -0.025em;
       margin-bottom: 0.85rem;
       color: var(--foreground);
     }
@@ -877,8 +879,8 @@
       font-size: 1.05rem;
       line-height: 1.75;
       margin-bottom: 3rem;
-      max-width: 54rem;
-      text-align: justify;
+      max-width: 65ch;
+      text-align: left;
     }
     .about-grid {
       display: flex;
@@ -912,14 +914,14 @@
       cursor: pointer;
     }
     .stat-card:hover {
-      border-color: rgba(138, 80, 130, 0.55);
+      border-color: rgba(var(--primary-rgb), 0.55);
       transform: scale(1.025);
-      box-shadow: 0 10px 25px -8px rgba(138, 80, 130, 0.15);
+      box-shadow: 0 10px 25px -8px rgba(var(--primary-rgb), 0.15);
     }
     .stat-num {
       font-size: 2.15rem;
       font-weight: 800;
-      color: var(--accent);
+      color: var(--accent-text);
       margin-bottom: 0.25rem;
       line-height: 1.1;
       font-family: var(--font-mono);
@@ -1014,7 +1016,7 @@
       transition: border-color 0.25s ease, transform 0.25s ease;
     }
     .skill-tier-item:hover {
-      border-color: rgba(138, 80, 130, 0.45);
+      border-color: rgba(var(--primary-rgb), 0.45);
       transform: translateY(-2px);
     }
     .skill-tier-top {
@@ -1036,9 +1038,9 @@
       font-family: var(--font-mono);
       padding: 0.18rem 0.55rem;
       border-radius: 9999px;
-      background: rgba(138, 80, 130, 0.12);
+      background: rgba(var(--primary-rgb), 0.12);
       color: var(--primary);
-      border: 1px solid rgba(138, 80, 130, 0.25);
+      border: 1px solid rgba(var(--primary-rgb), 0.25);
     }
     .skill-tier-badge.secondary {
       background: rgba(117, 142, 183, 0.12);
@@ -1093,10 +1095,10 @@
       outline-offset: 2px;
     }
     .tool-card:hover {
-      border-color: rgba(138, 80, 130, 0.5);
+      border-color: rgba(var(--primary-rgb), 0.5);
       background: var(--card-bg-hover);
       transform: translateY(-3px);
-      box-shadow: 0 8px 20px -6px rgba(138, 80, 130, 0.15);
+      box-shadow: 0 8px 20px -6px rgba(var(--primary-rgb), 0.15);
     }
     .tool-icon {
       width: 2.25rem;
@@ -1179,8 +1181,8 @@
       transition: all 0.3s ease;
     }
     .exp-card:hover {
-      border-color: rgba(138, 80, 130, 0.5);
-      box-shadow: 0 10px 25px -8px rgba(138, 80, 130, 0.12);
+      border-color: rgba(var(--primary-rgb), 0.5);
+      box-shadow: 0 10px 25px -8px rgba(var(--primary-rgb), 0.12);
     }
     .exp-header {
       display: flex;
@@ -1204,7 +1206,7 @@
       height: 3.25rem;
       padding: 0 0.65rem;
       border-radius: 0.75rem;
-      background: rgba(138, 80, 130, 0.08);
+      background: rgba(var(--primary-rgb), 0.08);
       border: 1px solid var(--card-border);
       display: flex;
       align-items: center;
@@ -1257,6 +1259,7 @@
       font-size: 0.875rem;
       color: var(--text-muted);
       line-height: 1.6;
+      max-width: 65ch;
     }
     .exp-bullet-marker {
       color: var(--secondary);
@@ -1273,7 +1276,7 @@
     }
     .tech-tag {
       padding: 0.25rem 0.65rem;
-      background: rgba(138, 80, 130, 0.1);
+      background: rgba(var(--primary-rgb), 0.1);
       color: var(--primary-light);
       border-radius: 0.35rem;
       font-size: 0.75rem;
@@ -1317,14 +1320,14 @@
       transition: all 0.3s ease;
     }
     .rec-card:hover {
-      border-color: rgba(138, 80, 130, 0.5);
-      box-shadow: 0 10px 25px -8px rgba(138, 80, 130, 0.12);
+      border-color: rgba(var(--primary-rgb), 0.5);
+      box-shadow: 0 10px 25px -8px rgba(var(--primary-rgb), 0.12);
       transform: translateY(-2px);
     }
     .quote-svg {
       width: 2.25rem;
       height: 2.25rem;
-      color: rgba(138, 80, 130, 0.35);
+      color: rgba(var(--primary-rgb), 0.35);
       margin-bottom: 1rem;
     }
     .rec-text {
@@ -1345,7 +1348,7 @@
       width: 2.75rem;
       height: 2.75rem;
       border-radius: 9999px;
-      background: rgba(138, 80, 130, 0.1);
+      background: rgba(var(--primary-rgb), 0.1);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1399,7 +1402,7 @@
       background: var(--primary);
       border-color: var(--primary);
       color: #ffffff;
-      box-shadow: 0 4px 14px rgba(138, 80, 130, 0.3);
+      box-shadow: 0 4px 14px rgba(var(--primary-rgb), 0.3);
     }
 
     .projects-grid {
@@ -1412,21 +1415,77 @@
         grid-template-columns: 1fr 1fr;
       }
     }
+    @media (min-width: 768px) {
+      .projects-grid.is-two-col {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
     @media (min-width: 1024px) {
       .projects-grid {
         grid-template-columns: repeat(3, 1fr);
       }
-      .projects-grid:not(.is-filtered) .project-card--wide {
-        grid-column: 1 / -1;
-        flex-direction: row;
-        align-items: stretch;
+      .projects-grid:not(.is-filtered) {
+        grid-template-columns: repeat(6, 1fr);
       }
-      .projects-grid:not(.is-filtered) .project-card--wide .project-thumb {
-        width: 38%;
-        height: auto;
-        min-height: 15.5rem;
-        flex-shrink: 0;
+      .projects-grid:not(.is-filtered) .project-card--flagship {
+        grid-column: span 3;
       }
+      .projects-grid:not(.is-filtered) .project-card:not(.project-card--flagship) {
+        grid-column: span 2;
+      }
+      .projects-grid.is-filtered.is-two-col {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .projects-grid.is-filtered .project-card {
+        grid-column: auto;
+      }
+    }
+    .project-card--flagship {
+      border-color: rgba(var(--primary-rgb), 0.35);
+      box-shadow: var(--shadow-md);
+    }
+    .project-card--flagship .project-thumb {
+      height: 12.75rem;
+    }
+    .flagship-pill {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      z-index: 2;
+      padding: 0.25rem 0.6rem;
+      border-radius: 9999px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      box-shadow: 0 4px 12px rgba(var(--primary-rgb), 0.35);
+    }
+    .project-outcome {
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: var(--foreground);
+      background: var(--surface-tint);
+      border-left: 3px solid var(--primary);
+      padding: 0.55rem 0.75rem;
+      border-radius: 0.4rem;
+      margin-bottom: 0.9rem;
+    }
+    .project-outcome strong {
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .arch-diagram-box {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 0.75rem;
+      padding: 1rem 1.15rem;
+      margin-bottom: 1.5rem;
+      display: none;
+    }
+    .arch-diagram-box.visible {
+      display: block;
     }
     .active-tech-banner {
       display: none;
@@ -1436,7 +1495,7 @@
       margin: -1.25rem auto 2rem;
       padding: 0.5rem 1rem;
       border-radius: 9999px;
-      background: rgba(138, 80, 130, 0.1);
+      background: rgba(var(--primary-rgb), 0.1);
       border: 1px solid var(--primary);
       width: fit-content;
       font-size: 0.85rem;
@@ -1475,9 +1534,9 @@
       transform: scale(0.95);
     }
     .project-card:hover {
-      border-color: rgba(138, 80, 130, 0.5);
+      border-color: rgba(var(--primary-rgb), 0.5);
       transform: translateY(-4px);
-      box-shadow: 0 12px 30px -10px rgba(138, 80, 130, 0.18);
+      box-shadow: 0 12px 30px -10px rgba(var(--primary-rgb), 0.18);
     }
     .project-card.highlighted {
       border-color: var(--accent) !important;
@@ -1488,7 +1547,7 @@
       position: relative;
       width: 100%;
       height: 11.5rem;
-      background: linear-gradient(135deg, rgba(138, 80, 130, 0.15), rgba(117, 142, 183, 0.15));
+      background: linear-gradient(135deg, rgba(var(--primary-rgb), 0.15), rgba(117, 142, 183, 0.15));
       overflow: hidden;
       display: flex;
       align-items: center;
@@ -1580,7 +1639,7 @@
     }
     .project-date {
       font-size: 0.775rem;
-      color: var(--accent);
+      color: var(--accent-text);
       font-weight: 600;
       margin-bottom: 0.75rem;
     }
@@ -1588,8 +1647,8 @@
       font-size: 0.875rem;
       color: var(--text-muted);
       line-height: 1.6;
-      margin-bottom: 1.25rem;
-      text-align: justify;
+      margin-bottom: 1.1rem;
+      text-align: left;
       flex: 1;
     }
     .project-quick-view-btn {
@@ -1611,7 +1670,7 @@
     }
     .project-quick-view-btn:hover {
       border-color: var(--primary);
-      background: rgba(138, 80, 130, 0.08);
+      background: rgba(var(--primary-rgb), 0.08);
       color: var(--primary);
     }
 
@@ -1637,9 +1696,9 @@
       transition: all 0.3s ease;
     }
     .edu-card:hover {
-      border-color: rgba(138, 80, 130, 0.5);
+      border-color: rgba(var(--primary-rgb), 0.5);
       transform: translateY(-3px);
-      box-shadow: 0 10px 25px -8px rgba(138, 80, 130, 0.12);
+      box-shadow: 0 10px 25px -8px rgba(var(--primary-rgb), 0.12);
     }
     .edu-card-top {
       display: flex;
@@ -1649,9 +1708,12 @@
     }
     .edu-icon-badge {
       padding: 0.75rem;
-      background: rgba(138, 80, 130, 0.1);
+      background: var(--surface-tint);
+      color: var(--primary);
       border-radius: 0.65rem;
-      font-size: 1.5rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
     .edu-gpa-badge {
       padding: 0.35rem 0.85rem;
@@ -1706,9 +1768,9 @@
       transition: all 0.3s ease;
     }
     .award-card:hover {
-      border-color: rgba(138, 80, 130, 0.5);
+      border-color: rgba(var(--primary-rgb), 0.5);
       transform: translateY(-3px);
-      box-shadow: 0 10px 25px -8px rgba(138, 80, 130, 0.12);
+      box-shadow: 0 10px 25px -8px rgba(var(--primary-rgb), 0.12);
     }
     .award-header {
       display: flex;
@@ -1718,13 +1780,16 @@
     }
     .award-icon-box {
       padding: 0.5rem;
-      background: rgba(255, 123, 137, 0.12);
+      background: var(--surface-tint);
+      color: var(--primary);
       border-radius: 0.5rem;
-      font-size: 1.25rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
     .award-year {
       font-size: 0.85rem;
-      color: var(--accent);
+      color: var(--accent-text);
       font-weight: 600;
     }
     .award-title {
@@ -1787,15 +1852,15 @@
       min-width: 0;
     }
     .contact-card:hover {
-      border-color: rgba(138, 80, 130, 0.5);
+      border-color: rgba(var(--primary-rgb), 0.5);
       transform: translateY(-3px);
-      box-shadow: 0 10px 25px -8px rgba(138, 80, 130, 0.14);
+      box-shadow: 0 10px 25px -8px rgba(var(--primary-rgb), 0.14);
     }
     .contact-icon-bubble {
       width: 3.25rem;
       height: 3.25rem;
       border-radius: 0.85rem;
-      background: rgba(138, 80, 130, 0.1);
+      background: rgba(var(--primary-rgb), 0.1);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1804,7 +1869,7 @@
       transition: background 0.3s ease, transform 0.3s ease;
     }
     .contact-card:hover .contact-icon-bubble {
-      background: rgba(138, 80, 130, 0.2);
+      background: rgba(var(--primary-rgb), 0.2);
       transform: scale(1.05);
     }
     .contact-card-body {
@@ -1831,8 +1896,8 @@
       font-size: 0.72rem;
       font-weight: 700;
       color: var(--primary);
-      background: rgba(138, 80, 130, 0.1);
-      border: 1px solid rgba(138, 80, 130, 0.2);
+      background: rgba(var(--primary-rgb), 0.1);
+      border: 1px solid rgba(var(--primary-rgb), 0.2);
       padding: 0.28rem 0.65rem;
       border-radius: 9999px;
       white-space: nowrap;
@@ -1945,7 +2010,7 @@
       border-radius: 50%;
       background: var(--card-bg);
       border: 1px solid var(--card-border);
-      box-shadow: 0 8px 24px rgba(138, 80, 130, 0.2);
+      box-shadow: 0 8px 24px rgba(var(--primary-rgb), 0.2);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1964,7 +2029,7 @@
     .back-to-top:hover {
       border-color: var(--primary);
       transform: scale(1.1);
-      box-shadow: 0 12px 30px rgba(138, 80, 130, 0.35);
+      box-shadow: 0 12px 30px rgba(var(--primary-rgb), 0.35);
     }
     .progress-ring {
       position: absolute;
@@ -1983,17 +2048,86 @@
        FOOTER
        ========================================================== */
     footer {
-      padding: 2.5rem 0;
+      padding: 3.5rem 0 2rem;
       border-top: 1px solid var(--card-border);
-      background: var(--background);
+      background: var(--bg-alt);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.25rem;
+      padding-bottom: 2.25rem;
+      border-bottom: 1px solid var(--card-border);
+      margin-bottom: 1.5rem;
+    }
+    @media (min-width: 768px) {
+      .footer-grid {
+        grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      }
+    }
+    .footer-brand-name {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--foreground);
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+    .footer-brand-desc {
+      font-size: 0.85rem;
+      line-height: 1.65;
+      color: var(--text-muted);
+      max-width: 34ch;
+      margin-bottom: 1rem;
+    }
+    .footer-portfolio-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.4rem 0.85rem;
+      border-radius: 9999px;
+      background: var(--card-bg);
+      border: 1px solid rgba(var(--primary-rgb), 0.35);
+      color: var(--primary);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .footer-portfolio-pill:hover {
+      border-color: var(--primary);
+      background: var(--surface-tint);
+      transform: translateY(-1px);
+    }
+    .footer-col-title {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--foreground);
+      margin-bottom: 0.85rem;
+    }
+    .footer-links-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .footer-links-list a {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      transition: color 0.2s ease;
+    }
+    .footer-links-list a:hover {
+      color: var(--primary);
     }
     .footer-inner {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
-      font-size: 0.875rem;
+      gap: 0.75rem;
+      font-size: 0.825rem;
       color: var(--text-muted);
     }
     @media (min-width: 768px) {
@@ -2002,8 +2136,8 @@
       }
     }
     .footer-highlight {
-      color: var(--primary-light);
-      font-weight: 600;
+      color: var(--primary);
+      font-weight: 700;
     }
 
     /* ==========================================================
@@ -2026,7 +2160,7 @@
       padding: 3px;
       border-radius: 1.5rem;
       background: linear-gradient(to right, var(--primary), var(--accent), var(--secondary));
-      box-shadow: 0 25px 60px -15px rgba(138, 80, 130, 0.3);
+      box-shadow: 0 25px 60px -15px rgba(var(--primary-rgb), 0.3);
     }
     .resume-inner {
       position: relative;
@@ -2167,12 +2301,17 @@
 
       <img id="modalPreviewImg" class="modal-img-preview" src="" alt="Project Screenshot">
       <span id="modalCategory" class="tech-tag" style="margin-bottom:0.75rem; display:inline-block;">Full-Stack</span>
-      <h3 id="modalTitle" style="font-size:1.5rem; font-weight:800; color:var(--foreground); margin-bottom:0.5rem;">Project Title</h3>
-      <p id="modalDate" style="font-size:0.85rem; color:var(--accent); font-weight:600; margin-bottom:1.25rem;">Date / Status</p>
+      <h3 id="modalTitle" style="font-size:1.5rem; font-weight:800; color:var(--foreground); margin-bottom:0.5rem; letter-spacing:-0.02em;">Project Title</h3>
+      <p id="modalDate" style="font-size:0.85rem; color:var(--accent-text); font-weight:600; margin-bottom:1.25rem;">Date / Status</p>
 
-      <div style="background:rgba(138,80,130,0.06); border:1px solid var(--card-border); border-radius:0.75rem; padding:1.25rem; margin-bottom:1.5rem;">
-        <h4 style="font-size:0.9rem; font-weight:700; color:var(--foreground); margin-bottom:0.5rem;">Architecture & Core Innovations:</h4>
+      <div style="background:var(--surface-tint); border:1px solid var(--card-border); border-radius:0.75rem; padding:1.25rem; margin-bottom:1.25rem;">
+        <h4 style="font-size:0.9rem; font-weight:700; color:var(--foreground); margin-bottom:0.5rem;">Architecture &amp; Core Innovations:</h4>
         <p id="modalTechOverview" style="font-size:0.875rem; color:var(--text-muted); line-height:1.6;"></p>
+      </div>
+
+      <div id="modalArchWrap" class="arch-diagram-box">
+        <p style="font-family:var(--font-mono); font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--primary); font-weight:700; margin-bottom:0.65rem;">System Request &amp; Data Flow</p>
+        <div id="modalArchDiagram"></div>
       </div>
 
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:1rem; margin-bottom:1.5rem;">
@@ -2238,13 +2377,13 @@
 
         <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
           <button type="submit" class="btn btn-primary" style="flex:1; min-width:150px;">
-            Send via Gmail Web ✉️
+            Send via Gmail Web
           </button>
           <button type="button" class="btn btn-accent-border" onclick="openMailtoDraft()">
             Mail App
           </button>
           <button type="button" class="btn btn-secondary-border" onclick="copyDraftMessage()">
-            Copy Draft 📋
+            Copy Draft
           </button>
         </div>
       </form>
@@ -2361,21 +2500,18 @@
 
               <!-- Info -->
               <div class="hero-info">
-                <p class="hero-hello">Hello.</p>
+                <p class="hero-eyebrow">Full-Stack Software Engineer · B.Tech CSE '26 · Jaipur</p>
                 <h1 class="hero-name">
                   <span class="gradient-text">I'm Priyanka Meena</span>
                 </h1>
 
-                <!-- Typewriter -->
-                <div class="hero-role-wrapper">
-                  <span id="typewriter-text"></span>
-                  <span class="animate-blink" style="color:var(--accent);">|</span>
-                </div>
+                <p class="hero-positioning">
+                  I engineer fast Next.js &amp; Node.js platforms for real-world businesses.
+                </p>
 
-                <!-- Star Bullet -->
                 <div class="hero-bullet">
-                  <span class="star-icon">✶</span>
-                  <span>Passionate about building scalable production Next.js/Node.js systems, high-throughput REST APIs, MongoDB schemas, and modern full-stack architectures held to Core Web Vitals and Lighthouse 85+.</span>
+                  <span class="star-icon" aria-hidden="true">✶</span>
+                  <span>Designing, securing, and shipping production platforms across healthcare portals, multi-role marketplaces, industrial AEO, and automated SEO pipelines.</span>
                 </div>
 
                 <!-- Focus & Availability Pills -->
@@ -2405,34 +2541,34 @@
         <div class="title-bar"></div>
 
         <p class="about-bio">
-          I’m a Full-Stack Software Engineer focused on building scalable, production-grade Next.js and Node.js systems that power live enterprise and B2B SaaS platforms. I specialize in owning features end-to-end—from designing performant REST APIs, MongoDB schemas, and JWT/OAuth authentication workflows to shipping responsive, accessible SSR/ISR frontends optimized for Lighthouse 85+ and Core Web Vitals. With experience spanning JRS Innovation, DRDO, and GAIL, I bring a strong foundation in Computer Science, system design, and AI automation to deliver reliable, high-impact software.
+          I’m a Full-Stack Software Engineer focused on building scalable, production-grade Next.js and Node.js systems that power live enterprise and B2B SaaS platforms. I specialize in owning features end-to-end—from designing performant REST APIs, MongoDB schemas, and JWT/OAuth authentication workflows to shipping responsive, accessible SSR/ISR frontends built for sub-2.5s loads and clean UX. With experience spanning JRS Innovation, DRDO, and GAIL, I bring a strong foundation in Computer Science, system design, and AI automation to deliver reliable software.
         </p>
 
         <div class="about-grid">
           <!-- 4 Stat Cards (2x2) with Animated Counters & Mouse Spotlight -->
           <div class="stat-cards-2x2">
             <a href="#experience" class="stat-card spotlight-card">
-              <p class="stat-num" data-target="3" data-suffix="+">0</p>
-              <p class="stat-title">Production SaaS Platforms</p>
-              <p class="stat-desc">OxMaint AI, iFactory AI, FleetRabbit with 50+ pages/day pipeline</p>
+              <p class="stat-num" data-target="3" data-suffix="">0</p>
+              <p class="stat-title">Enterprise SaaS Products</p>
+              <p class="stat-desc">OxMaint AI, iFactory AI &amp; FleetRabbit shipped at JRS Innovation</p>
             </a>
 
-            <a href="#skills" class="stat-card spotlight-card">
-              <p class="stat-num" data-target="85" data-suffix="+">0</p>
-              <p class="stat-title">Lighthouse & CWV</p>
-              <p class="stat-desc">Passing LCP &lt; 2.5s and CLS &lt; 0.1 across web platforms</p>
+            <a href="#projects" class="stat-card spotlight-card">
+              <p class="stat-num" data-target="6" data-suffix="+">0</p>
+              <p class="stat-title">Live Deployed Web Apps</p>
+              <p class="stat-desc">End-to-end healthcare, service, AEO, retail &amp; PropTech portals</p>
             </a>
 
             <a href="#experience" class="stat-card spotlight-card">
               <p class="stat-num" data-target="3" data-suffix="">0</p>
-              <p class="stat-title">Enterprise Orgs</p>
-              <p class="stat-desc">JRS Innovation, DRDO (Defence R&D), and GAIL (India) Ltd.</p>
+              <p class="stat-title">Engineering Orgs</p>
+              <p class="stat-desc">JRS Innovation, DRDO (Defence R&amp;D), and GAIL (India) Ltd.</p>
             </a>
 
             <a href="#projects" class="stat-card spotlight-card">
-              <p class="stat-num" data-target="40" data-suffix="%">0</p>
-              <p class="stat-title">Traffic & Automation Gain</p>
-              <p class="stat-desc">Organic search traffic growth and anomaly-detection efficiency</p>
+              <p class="stat-num" data-target="50" data-suffix="+">0</p>
+              <p class="stat-title">Pages / Day Automated</p>
+              <p class="stat-desc">JSON-to-web SEO pipeline driving +40% organic search visibility</p>
             </a>
           </div>
 
@@ -2543,7 +2679,7 @@
                   <span class="skill-tier-name">Core Web Vitals &amp; Technical SEO</span>
                   <span class="skill-tier-badge">Production Core</span>
                 </div>
-                <p class="skill-tier-proof">JSON-LD schema automation, dynamic XML sitemaps, and Lighthouse 85+ optimization at JRS Innovation.</p>
+                <p class="skill-tier-proof">JSON-LD schema automation, SSR/ISR caching strategies, and dynamic XML sitemaps for production search indexing.</p>
               </div>
               <div class="skill-tier-item spotlight-card">
                 <div class="skill-tier-top">
@@ -2565,7 +2701,7 @@
 
         <!-- Tools & Technologies (Clickable to filter/highlight) -->
         <h3 class="tools-subtitle"><span class="gradient-text">Tools & Technologies</span></h3>
-        <p style="text-align:center; font-size:0.85rem; color:var(--text-muted); margin-top:-1.25rem; margin-bottom:2rem;">Click any tool to highlight related projects and architecture below ✨</p>
+        <p style="text-align:center; font-size:0.85rem; color:var(--text-muted); margin-top:-1.25rem; margin-bottom:2rem;">Click any tool to highlight related projects and architecture below.</p>
         <div class="tools-grid">
           <button type="button" class="tool-card spotlight-card" onclick="filterByTech('Next.js')">
             <div class="tool-icon">
@@ -2914,14 +3050,15 @@
     <!-- PROJECTS SECTION WITH INTERACTIVE FILTER TABS & QUICK DETAILS -->
     <section id="projects" class="section">
       <div class="section-container">
-        <h2 class="section-title"><span class="gradient-text">Featured Projects</span></h2>
+        <h2 class="section-title"><span class="gradient-text">Flagship &amp; Shipped Projects</span></h2>
         <div class="title-bar"></div>
 
         <!-- Filter Tabs -->
         <div class="project-filters">
           <button type="button" class="filter-btn active" data-filter="all" onclick="applyProjectFilter('all', this)">All Projects (7)</button>
-          <button type="button" class="filter-btn" data-filter="saas" onclick="applyProjectFilter('saas', this)">Full-Stack & SaaS (5)</button>
-          <button type="button" class="filter-btn" data-filter="ai" onclick="applyProjectFilter('ai', this)">AI & Automation (2)</button>
+          <button type="button" class="filter-btn" data-filter="flagship" onclick="applyProjectFilter('flagship', this)">Flagships (4)</button>
+          <button type="button" class="filter-btn" data-filter="saas" onclick="applyProjectFilter('saas', this)">Full-Stack &amp; SaaS (5)</button>
+          <button type="button" class="filter-btn" data-filter="ai" onclick="applyProjectFilter('ai', this)">AI &amp; Automation (2)</button>
         </div>
         <div id="activeTechBanner" class="active-tech-banner" aria-live="polite">
           <span id="activeTechText"></span>
@@ -2929,88 +3066,25 @@
         </div>
 
         <div class="projects-grid" id="projectsGrid">
-          <!-- Project 1: KaamMitra -->
-          <div class="project-card spotlight-card" data-category="saas" data-tags="React,Node.js,Express,MongoDB,JWT,Vercel">
-            <div class="project-thumb">
-              <img src="./kaammitra.jpg" alt="KaamMitra Live Web Platform Screenshot" width="1024" height="576" loading="lazy" decoding="async">
-              <div class="project-thumb-overlay"></div>
-              <div class="project-thumb-badge" style="position:absolute; bottom:0.75rem; left:0.75rem; background:var(--badge-bg); z-index:2;">KAAMMITRA LIVE</div>
-            </div>
-            <div class="project-body">
-              <div class="project-header">
-                <h3 class="project-title">KaamMitra — Service Marketplace</h3>
-                <div class="project-links">
-                  <a href="https://kaammitra-blue.vercel.app/" target="_blank" rel="noopener noreferrer" class="icon-link" aria-label="Live Demo"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
-                </div>
-              </div>
-              <p class="project-date">Live Production Web App · SaaS</p>
-              <p class="project-desc">
-                Full-stack Bharat-first service marketplace connecting verified blue-collar workers with local customers. Features OTP authentication, role-based workflows, state-machine service booking, real-time status transitions, and IDOR protection.
-              </p>
-              <div class="exp-tags">
-                <span class="tech-tag" onclick="filterByTech('React')">React</span>
-                <span class="tech-tag" onclick="filterByTech('Node.js')">Node.js</span>
-                <span class="tech-tag" onclick="filterByTech('Express')">Express</span>
-                <span class="tech-tag" onclick="filterByTech('MongoDB')">MongoDB</span>
-                <span class="tech-tag">JWT</span>
-                <span class="tech-tag">Vercel</span>
-              </div>
-              <button class="project-quick-view-btn" onclick="openProjectModal('kaammitra')">
-                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
-                System Architecture & Specs
-              </button>
-            </div>
-          </div>
-
-          <!-- Project 2: The Optical Hub -->
-          <div class="project-card spotlight-card" data-category="saas" data-tags="Next.js,React,TypeScript,Tailwind CSS,Vercel">
-            <div class="project-thumb">
-              <img src="./theopticalhub.jpg" alt="The Optical Hub Vision Clinic & Admin Screenshot" width="1024" height="576" loading="lazy" decoding="async">
-              <div class="project-thumb-overlay"></div>
-              <div class="project-thumb-badge" style="position:absolute; bottom:0.75rem; left:0.75rem; background:var(--badge-bg); z-index:2;">OPTICAL HUB LIVE</div>
-            </div>
-            <div class="project-body">
-              <div class="project-header">
-                <h3 class="project-title">The Optical Hub — Eyewear & Vision</h3>
-                <div class="project-links">
-                  <a href="https://theopticalhub.vercel.app/" target="_blank" rel="noopener noreferrer" class="icon-link" aria-label="Live Demo"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
-                </div>
-              </div>
-              <p class="project-date">Full-Stack Store & Admin Portal · SaaS</p>
-              <p class="project-desc">
-                Full-stack eyewear & vision care platform featuring a frames catalog, virtual try-on, lens price calculator, Rx Vault, Repair Desk, computerized eye-test booking, and a 24/7 AI Optical Assistant.
-              </p>
-              <div class="exp-tags">
-                <span class="tech-tag" onclick="filterByTech('Next.js')">Next.js</span>
-                <span class="tech-tag" onclick="filterByTech('React')">React</span>
-                <span class="tech-tag" onclick="filterByTech('TypeScript')">TypeScript</span>
-                <span class="tech-tag" onclick="filterByTech('Tailwind CSS')">Tailwind CSS</span>
-                <span class="tech-tag">Vercel</span>
-              </div>
-              <button class="project-quick-view-btn" onclick="openProjectModal('optical_hub')">
-                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
-                System Architecture & Specs
-              </button>
-            </div>
-          </div>
-
-          <!-- Project 3: AroClin -->
-          <div class="project-card spotlight-card" data-category="saas" data-tags="Tailwind CSS,JavaScript,REST APIs,Firebase Auth,PWA,AI">
+          <!-- Flagship 1: AroClin -->
+          <div class="project-card project-card--flagship spotlight-card" data-featured="true" data-category="saas" data-tags="Tailwind CSS,JavaScript,REST APIs,Firebase Auth,PWA,AI">
             <div class="project-thumb">
               <img src="./clinic-demo.jpg" alt="AroClin Multi-Speciality Clinic & OPD Portal Screenshot" width="1024" height="576" loading="lazy" decoding="async">
               <div class="project-thumb-overlay"></div>
+              <span class="flagship-pill">FLAGSHIP · 01</span>
               <div class="project-thumb-badge" style="position:absolute; bottom:0.75rem; left:0.75rem; background:var(--badge-bg); z-index:2;">AROCLIN LIVE</div>
             </div>
             <div class="project-body">
               <div class="project-header">
-                <h3 class="project-title">AroClin — Multi-Speciality Clinic & OPD Portal</h3>
+                <h3 class="project-title">AroClin — Multi-Speciality Clinic &amp; OPD Portal</h3>
                 <div class="project-links">
                   <a href="https://arolin.vercel.app/" target="_blank" rel="noopener noreferrer" class="icon-link" aria-label="Live Demo"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
                 </div>
               </div>
-              <p class="project-date">Healthcare SaaS · Multi-Role Clinic Platform</p>
+              <p class="project-date">Healthcare SaaS · Multi-Role &amp; PWA</p>
+              <p class="project-outcome"><strong>Outcome:</strong> 5 role-isolated portals (Patient, Doctor, Reception, TV Board, Admin) with live OPD queues &amp; offline PWA.</p>
               <p class="project-desc">
-                Multi-speciality clinic & OPD appointment platform featuring live token queue tracking, 1-tap symptom triage across 8 doctors, WhatsApp auto-booking, 24/7 AI receptionist & voice callback, bilingual EN/HI UI, PWA offline access, and Patient, Doctor, Receptionist & Admin portals.
+                Multi-speciality clinic &amp; OPD appointment platform featuring 1-tap symptom triage across 8 doctors, WhatsApp booking confirmations, 24/7 AI receptionist &amp; voice callback, and bilingual EN/Hinglish workflows.
               </p>
               <div class="exp-tags">
                 <span class="tech-tag" onclick="filterByTech('Tailwind CSS')">Tailwind CSS</span>
@@ -3022,48 +3096,52 @@
               </div>
               <button class="project-quick-view-btn" onclick="openProjectModal('aroclin')">
                 <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
-                System Architecture & Specs
+                System Architecture &amp; Specs
               </button>
             </div>
           </div>
 
-          <!-- Project 4: RentMitraa -->
-          <div class="project-card spotlight-card" data-category="saas" data-tags="Next.js,React,Tailwind CSS,Node.js,Vercel">
+          <!-- Flagship 2: KaamMitra -->
+          <div class="project-card project-card--flagship spotlight-card" data-featured="true" data-category="saas" data-tags="React,Node.js,Express,MongoDB,JWT,Vercel">
             <div class="project-thumb">
-              <img src="./rentmitra.jpg" alt="RentMitraa Verified Rental Platform Screenshot" width="1024" height="576" loading="lazy" decoding="async">
+              <img src="./kaammitra.jpg" alt="KaamMitra Live Web Platform Screenshot" width="1024" height="576" loading="lazy" decoding="async">
               <div class="project-thumb-overlay"></div>
-              <div class="project-thumb-badge" style="position:absolute; bottom:0.75rem; left:0.75rem; background:var(--badge-bg); z-index:2;">RENTMITRAA LIVE</div>
+              <span class="flagship-pill">FLAGSHIP · 02</span>
+              <div class="project-thumb-badge" style="position:absolute; bottom:0.75rem; left:0.75rem; background:var(--badge-bg); z-index:2;">KAAMMITRA LIVE</div>
             </div>
             <div class="project-body">
               <div class="project-header">
-                <h3 class="project-title">RentMitraa — Verified Rentals</h3>
+                <h3 class="project-title">KaamMitra — Service Marketplace</h3>
                 <div class="project-links">
-                  <a href="https://rentmitra-ruby.vercel.app/" target="_blank" rel="noopener noreferrer" class="icon-link" aria-label="Live Demo"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+                  <a href="https://kaammitra-blue.vercel.app/" target="_blank" rel="noopener noreferrer" class="icon-link" aria-label="Live Demo"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
                 </div>
               </div>
-              <p class="project-date">PropTech Marketplace · Dual Portals</p>
+              <p class="project-date">Live Production Web App · 3-Role RBAC</p>
+              <p class="project-outcome"><strong>Outcome:</strong> End-to-end service booking across Customer, Worker &amp; Admin portals with JWT/OTP auth and IDOR protection.</p>
               <p class="project-desc">
-                Zero-brokerage verified home & shop rental platform for Delhi-NCR. Features multi-filter locality search, side-by-side property & scorecard comparison, ₹2,000 instant token lock, 24-hour digital agreements, and Tenant/Agent portals.
+                Bharat-first service marketplace connecting verified blue-collar professionals with local customers. Engineered with a finite state-machine job lifecycle, real-time notifications, and hardened MongoDB/Express APIs.
               </p>
               <div class="exp-tags">
-                <span class="tech-tag" onclick="filterByTech('Next.js')">Next.js</span>
                 <span class="tech-tag" onclick="filterByTech('React')">React</span>
-                <span class="tech-tag" onclick="filterByTech('Tailwind CSS')">Tailwind CSS</span>
                 <span class="tech-tag" onclick="filterByTech('Node.js')">Node.js</span>
+                <span class="tech-tag" onclick="filterByTech('Express')">Express</span>
+                <span class="tech-tag" onclick="filterByTech('MongoDB')">MongoDB</span>
+                <span class="tech-tag">JWT</span>
                 <span class="tech-tag">Vercel</span>
               </div>
-              <button class="project-quick-view-btn" onclick="openProjectModal('rentmitra')">
+              <button class="project-quick-view-btn" onclick="openProjectModal('kaammitra')">
                 <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
-                System Architecture & Specs
+                System Architecture &amp; Specs
               </button>
             </div>
           </div>
 
-          <!-- Project 5: ForgeFlow -->
-          <div class="project-card spotlight-card" data-category="ai" data-tags="Next.js,TypeScript,JSON-LD,AEO,AI,Automation">
+          <!-- Flagship 3: ForgeFlow -->
+          <div class="project-card project-card--flagship spotlight-card" data-featured="true" data-category="ai" data-tags="Next.js,TypeScript,JSON-LD,AEO,AI,Automation">
             <div class="project-thumb">
               <img src="./forgeflow.jpg" alt="ForgeFlow Enterprise Industrial SEO & AEO Content Engine Screenshot" width="1024" height="576" loading="lazy" decoding="async">
               <div class="project-thumb-overlay"></div>
+              <span class="flagship-pill">FLAGSHIP · 03</span>
               <div class="project-thumb-badge" style="position:absolute; bottom:0.75rem; left:0.75rem; background:var(--badge-bg); z-index:2;">FORGEFLOW LIVE</div>
             </div>
             <div class="project-body">
@@ -3073,9 +3151,10 @@
                   <a href="https://forgeflow-three-khaki.vercel.app/" target="_blank" rel="noopener noreferrer" class="icon-link" aria-label="Live Demo"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
                 </div>
               </div>
-              <p class="project-date">Enterprise AI & SEO Platform · SaaS</p>
+              <p class="project-date">Enterprise AI &amp; AEO Platform · B2B SaaS</p>
+              <p class="project-outcome"><strong>Outcome:</strong> 8 automated QA validation gates &amp; native JSON-LD emission across 7 heavy-industry engineering taxonomies.</p>
               <p class="project-desc">
-                Enterprise industrial SEO & Answer Engine Optimization (AEO) platform turning complex engineering specs into search rankings. Features 7 heavy-sector taxonomies, 8 automated QA checks, native JSON-LD for AI Overviews/ChatGPT/Perplexity, and console workflow.
+                Industrial Answer Engine Optimization (AEO) platform converting dense machinery specs into AI-indexable structured content optimized for AI Overviews, ChatGPT, and Perplexity search citations.
               </p>
               <div class="exp-tags">
                 <span class="tech-tag" onclick="filterByTech('Next.js')">Next.js</span>
@@ -3086,12 +3165,57 @@
               </div>
               <button class="project-quick-view-btn" onclick="openProjectModal('forgeflow')">
                 <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
-                System Architecture & Specs
+                System Architecture &amp; Specs
               </button>
             </div>
           </div>
 
-          <!-- Project 6: RestoNexa -->
+          <!-- Flagship 4: AI Content Automation Engine -->
+          <div class="project-card project-card--flagship spotlight-card" data-featured="true" data-category="ai" data-tags="Node.js,AI,Automation,JSON-LD,Sitemaps,QA">
+            <div class="project-thumb" style="padding:1rem; flex-direction:column; gap:0.5rem;">
+              <svg viewBox="0 0 340 116" width="100%" style="max-width:320px; height:auto;" aria-hidden="true">
+                <rect x="8" y="32" width="66" height="44" rx="8" fill="var(--surface-tint)" stroke="var(--primary)" stroke-width="1.5"/>
+                <text x="41" y="52" text-anchor="middle" fill="var(--foreground)" font-size="10" font-weight="700">JSON</text>
+                <text x="41" y="66" text-anchor="middle" fill="var(--text-muted)" font-size="8.5">Dataset</text>
+                <path d="M76 54 H98" stroke="var(--accent-text)" stroke-width="2" stroke-dasharray="3 2"/>
+                <rect x="100" y="26" width="84" height="56" rx="8" fill="rgba(117,142,183,0.18)" stroke="var(--secondary)" stroke-width="1.5"/>
+                <text x="142" y="48" text-anchor="middle" fill="var(--foreground)" font-size="10" font-weight="700">Node Worker</text>
+                <text x="142" y="62" text-anchor="middle" fill="var(--text-muted)" font-size="8.5">JSON-LD + QA</text>
+                <text x="142" y="74" text-anchor="middle" fill="var(--accent-text)" font-size="8">XML Sitemaps</text>
+                <path d="M186 54 H208" stroke="var(--accent-text)" stroke-width="2" stroke-dasharray="3 2"/>
+                <rect x="210" y="32" width="120" height="44" rx="8" fill="rgba(165,202,210,0.22)" stroke="var(--secondary)" stroke-width="1.5"/>
+                <text x="270" y="51" text-anchor="middle" fill="var(--foreground)" font-size="10" font-weight="700">50+ Pages / Day</text>
+                <text x="270" y="66" text-anchor="middle" fill="var(--text-muted)" font-size="8.5">+40% Organic Growth</text>
+              </svg>
+              <span class="flagship-pill">FLAGSHIP · 04</span>
+              <div class="project-thumb-badge" style="position:absolute; bottom:0.75rem; left:0.75rem; background:var(--badge-bg); z-index:2;">AUTOMATION PIPELINE</div>
+            </div>
+            <div class="project-body">
+              <div class="project-header">
+                <h3 class="project-title">AI Content Automation Engine</h3>
+                <div class="project-links">
+                  <a href="https://github.com/Priyanka-meena85/auto-fill-json-data" target="_blank" rel="noopener noreferrer" class="icon-link" aria-label="GitHub"><svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg></a>
+                </div>
+              </div>
+              <p class="project-date">Enterprise Pipeline · 50+ Pages/Day</p>
+              <p class="project-outcome"><strong>Outcome:</strong> Automates 50+ production pages/day with JSON-LD &amp; XML sitemaps, driving +40% organic traffic.</p>
+              <p class="project-desc">
+                High-throughput Node.js worker pipeline that synthesizes structured JSON datasets into verified static pages, injects Schema.org JSON-LD, updates XML sitemaps, and validates links prior to deployment.
+              </p>
+              <div class="exp-tags">
+                <span class="tech-tag" onclick="filterByTech('Node.js')">Node.js</span>
+                <span class="tech-tag">JSON-LD</span>
+                <span class="tech-tag">XML Sitemaps</span>
+                <span class="tech-tag">Automation</span>
+              </div>
+              <button class="project-quick-view-btn" onclick="openProjectModal('ai_engine')">
+                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                System Architecture &amp; Specs
+              </button>
+            </div>
+          </div>
+
+          <!-- Supporting Platform 5: RestoNexa -->
           <div class="project-card spotlight-card" data-category="saas" data-tags="Next.js,React,TypeScript,Tailwind CSS,PWA,Vercel">
             <div class="project-thumb">
               <img src="./restrosutra.jpg" alt="RestoNexa Complete Restaurant OS Screenshot" width="1024" height="576" loading="lazy" decoding="async">
@@ -3118,50 +3242,71 @@
               </div>
               <button class="project-quick-view-btn" onclick="openProjectModal('restonexa')">
                 <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
-                System Architecture & Specs
+                System Architecture &amp; Specs
               </button>
             </div>
           </div>
 
-          <!-- Project 7: AI Content Automation Pipeline -->
-          <div class="project-card project-card--wide spotlight-card" data-category="ai" data-tags="Node.js,AI,Automation,JSON-LD,Sitemaps,QA">
-            <div class="project-thumb" style="padding:1.25rem; flex-direction:column; gap:0.75rem;">
-              <svg viewBox="0 0 340 120" width="100%" style="max-width:320px; height:auto;" aria-hidden="true">
-                <rect x="8" y="34" width="66" height="44" rx="8" fill="rgba(138,80,130,0.16)" stroke="#8a5082" stroke-width="1.5"/>
-                <text x="41" y="54" text-anchor="middle" fill="currentColor" font-size="10" font-weight="700">JSON</text>
-                <text x="41" y="68" text-anchor="middle" fill="#6e637a" font-size="8.5">Dataset</text>
-                <path d="M76 56 H98" stroke="#ff7b89" stroke-width="2" stroke-dasharray="3 2"/>
-                <rect x="100" y="28" width="84" height="56" rx="8" fill="rgba(117,142,183,0.18)" stroke="#758eb7" stroke-width="1.5"/>
-                <text x="142" y="50" text-anchor="middle" fill="currentColor" font-size="10" font-weight="700">Node Worker</text>
-                <text x="142" y="64" text-anchor="middle" fill="#6e637a" font-size="8.5">JSON-LD + QA</text>
-                <text x="142" y="76" text-anchor="middle" fill="#ff7b89" font-size="8">XML Sitemaps</text>
-                <path d="M186 56 H208" stroke="#ff7b89" stroke-width="2" stroke-dasharray="3 2"/>
-                <rect x="210" y="34" width="120" height="44" rx="8" fill="rgba(165,202,210,0.2)" stroke="#758eb7" stroke-width="1.5"/>
-                <text x="270" y="53" text-anchor="middle" fill="currentColor" font-size="10" font-weight="700">50+ Pages / Day</text>
-                <text x="270" y="68" text-anchor="middle" fill="#6e637a" font-size="8.5">+40% Organic Growth</text>
-              </svg>
-              <div class="project-thumb-badge">AUTOMATION PIPELINE</div>
+          <!-- Supporting Platform 6: The Optical Hub -->
+          <div class="project-card spotlight-card" data-category="saas" data-tags="Next.js,React,TypeScript,Tailwind CSS,Vercel">
+            <div class="project-thumb">
+              <img src="./theopticalhub.jpg" alt="The Optical Hub Vision Clinic & Admin Screenshot" width="1024" height="576" loading="lazy" decoding="async">
+              <div class="project-thumb-overlay"></div>
+              <div class="project-thumb-badge" style="position:absolute; bottom:0.75rem; left:0.75rem; background:var(--badge-bg); z-index:2;">OPTICAL HUB LIVE</div>
             </div>
             <div class="project-body">
               <div class="project-header">
-                <h3 class="project-title">AI Content Automation Engine</h3>
+                <h3 class="project-title">The Optical Hub — Eyewear &amp; Vision</h3>
                 <div class="project-links">
-                  <a href="https://github.com/Priyanka-meena85/auto-fill-json-data" target="_blank" rel="noopener noreferrer" class="icon-link" aria-label="GitHub"><svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg></a>
+                  <a href="https://theopticalhub.vercel.app/" target="_blank" rel="noopener noreferrer" class="icon-link" aria-label="Live Demo"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
                 </div>
               </div>
-              <p class="project-date">Enterprise Pipeline · 50+ Pages/Day</p>
+              <p class="project-date">Full-Stack Store &amp; Admin Portal · SaaS</p>
               <p class="project-desc">
-                High-throughput Node.js & SEO automation pipeline for generating dynamic XML sitemaps, injecting JSON-LD structured schemas, running automated QA validation, and auto-filling product catalogs across live platforms.
+                Full-stack eyewear &amp; vision care platform featuring a frames catalog, virtual try-on, lens price calculator, Rx Vault, Repair Desk, computerized eye-test booking, and a 24/7 AI Optical Assistant.
               </p>
               <div class="exp-tags">
-                <span class="tech-tag" onclick="filterByTech('Node.js')">Node.js</span>
-                <span class="tech-tag">JSON-LD</span>
-                <span class="tech-tag">XML Sitemaps</span>
-                <span class="tech-tag">Automation</span>
+                <span class="tech-tag" onclick="filterByTech('Next.js')">Next.js</span>
+                <span class="tech-tag" onclick="filterByTech('React')">React</span>
+                <span class="tech-tag" onclick="filterByTech('TypeScript')">TypeScript</span>
+                <span class="tech-tag" onclick="filterByTech('Tailwind CSS')">Tailwind CSS</span>
+                <span class="tech-tag">Vercel</span>
               </div>
-              <button class="project-quick-view-btn" onclick="openProjectModal('ai_engine')">
+              <button class="project-quick-view-btn" onclick="openProjectModal('optical_hub')">
                 <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
-                System Architecture & Specs
+                System Architecture &amp; Specs
+              </button>
+            </div>
+          </div>
+
+          <!-- Supporting Platform 7: RentMitraa -->
+          <div class="project-card spotlight-card" data-category="saas" data-tags="Next.js,React,Tailwind CSS,Node.js,Vercel">
+            <div class="project-thumb">
+              <img src="./rentmitra.jpg" alt="RentMitraa Verified Rental Platform Screenshot" width="1024" height="576" loading="lazy" decoding="async">
+              <div class="project-thumb-overlay"></div>
+              <div class="project-thumb-badge" style="position:absolute; bottom:0.75rem; left:0.75rem; background:var(--badge-bg); z-index:2;">RENTMITRAA LIVE</div>
+            </div>
+            <div class="project-body">
+              <div class="project-header">
+                <h3 class="project-title">RentMitraa — Verified Rentals</h3>
+                <div class="project-links">
+                  <a href="https://rentmitra-ruby.vercel.app/" target="_blank" rel="noopener noreferrer" class="icon-link" aria-label="Live Demo"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+                </div>
+              </div>
+              <p class="project-date">PropTech Marketplace · Dual Portals</p>
+              <p class="project-desc">
+                Zero-brokerage verified home &amp; shop rental platform for Delhi-NCR. Features multi-filter locality search, side-by-side property &amp; scorecard comparison, ₹2,000 instant token lock, 24-hour digital agreements, and Tenant/Agent portals.
+              </p>
+              <div class="exp-tags">
+                <span class="tech-tag" onclick="filterByTech('Next.js')">Next.js</span>
+                <span class="tech-tag" onclick="filterByTech('React')">React</span>
+                <span class="tech-tag" onclick="filterByTech('Tailwind CSS')">Tailwind CSS</span>
+                <span class="tech-tag" onclick="filterByTech('Node.js')">Node.js</span>
+                <span class="tech-tag">Vercel</span>
+              </div>
+              <button class="project-quick-view-btn" onclick="openProjectModal('rentmitra')">
+                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                System Architecture &amp; Specs
               </button>
             </div>
           </div>
@@ -3179,7 +3324,12 @@
           <!-- B.Tech Card -->
           <div class="edu-card spotlight-card">
             <div class="edu-card-top">
-              <div class="edu-icon-badge">🎓</div>
+              <div class="edu-icon-badge" aria-hidden="true">
+                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
+                </svg>
+              </div>
               <div class="edu-gpa-badge">First Class with Distinction</div>
             </div>
             <h3 class="edu-degree">B.Tech in Computer Science & Engineering</h3>
@@ -3207,29 +3357,35 @@
         <div class="awards-grid">
           <div class="award-card spotlight-card">
             <div class="award-header">
-              <div class="award-icon-box">🏆</div>
+              <div class="award-icon-box" aria-hidden="true">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              </div>
               <span class="award-year">2026</span>
             </div>
-            <h4 class="award-title">Production Performance Benchmark</h4>
-            <p class="award-desc">Achieved Lighthouse 85+ and passing Core Web Vitals thresholds across 3 live B2B SaaS applications at JRS Innovation.</p>
+            <h4 class="award-title">Enterprise SaaS Production Delivery</h4>
+            <p class="award-desc">Owned end-to-end feature delivery and release velocity across OxMaint AI, iFactory AI, and FleetRabbit at JRS Innovation.</p>
           </div>
 
           <div class="award-card spotlight-card">
             <div class="award-header">
-              <div class="award-icon-box">🏆</div>
+              <div class="award-icon-box" aria-hidden="true">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+              </div>
               <span class="award-year">2025</span>
             </div>
-            <h4 class="award-title">R&D Cryptographic Research Merit</h4>
+            <h4 class="award-title">R&amp;D Cryptographic Research Merit</h4>
             <p class="award-desc">Commended at DRDO for comprehensive benchmarking of AES-256, RSA, and ECC under simulated lossy network constraints.</p>
           </div>
 
           <div class="award-card spotlight-card">
             <div class="award-header">
-              <div class="award-icon-box">🏆</div>
+              <div class="award-icon-box" aria-hidden="true">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+              </div>
               <span class="award-year">2024</span>
             </div>
-            <h4 class="award-title">Academic & Technical Excellence</h4>
-            <p class="award-desc">Consistent top grades across core computer science coursework: Data Structures, Algorithms, DBMS, and System Design.</p>
+            <h4 class="award-title">Academic &amp; Technical Excellence</h4>
+            <p class="award-desc">Consistent distinction across core Computer Science coursework: Data Structures, Algorithms, DBMS, and System Design.</p>
           </div>
         </div>
       </div>
@@ -3243,7 +3399,7 @@
           <div class="title-bar-center"></div>
 
           <p class="contact-intro">
-            Thanks for visiting my portfolio. Feel free to reach out if you have questions about my work, want to discuss software engineering opportunities, or collaborate on exciting projects. Would love to connect! ☺️
+            Thanks for visiting my portfolio. Reach out if you have questions about my work, want to discuss software engineering roles, or collaborate on full-stack products.
           </p>
 
           <div class="contact-btn-row">
@@ -3320,10 +3476,57 @@
     </section>
 
     <!-- FOOTER -->
-    <footer>
+    <footer id="siteFooter">
       <div class="section-container">
+        <div class="footer-grid">
+          <div>
+            <p class="footer-brand-name">Priyanka Meena<span style="color:var(--accent-text);">.</span></p>
+            <p class="footer-brand-desc">
+              Full-Stack Software Engineer building production Next.js &amp; Node.js platforms, multi-role SaaS portals, and automated AI/SEO workflows.
+            </p>
+            <a href="https://priyanka-meena-portfolio-xgl3.vercel.app/" target="_blank" rel="noopener noreferrer" class="footer-portfolio-pill">
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/>
+              </svg>
+              priyanka-meena-portfolio-xgl3.vercel.app
+            </a>
+          </div>
+
+          <div>
+            <h3 class="footer-col-title">Navigation</h3>
+            <ul class="footer-links-list">
+              <li><a href="#about">About Me</a></li>
+              <li><a href="#skills">Skills &amp; Stack</a></li>
+              <li><a href="#experience">Experience</a></li>
+              <li><a href="#projects">Flagship Projects</a></li>
+              <li><a href="#education">Education</a></li>
+              <li><a href="#resume">View Resume</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="footer-col-title">Flagships</h3>
+            <ul class="footer-links-list">
+              <li><a href="https://arolin.vercel.app/" target="_blank" rel="noopener noreferrer">AroClin OPD Portal</a></li>
+              <li><a href="https://kaammitra-blue.vercel.app/" target="_blank" rel="noopener noreferrer">KaamMitra Marketplace</a></li>
+              <li><a href="https://forgeflow-three-khaki.vercel.app/" target="_blank" rel="noopener noreferrer">ForgeFlow AEO Engine</a></li>
+              <li><a href="https://github.com/Priyanka-meena85/auto-fill-json-data" target="_blank" rel="noopener noreferrer">AI Content Automation</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="footer-col-title">Connect</h3>
+            <ul class="footer-links-list">
+              <li><a href="https://priyanka-meena-portfolio-xgl3.vercel.app/" target="_blank" rel="noopener noreferrer">Live Portfolio</a></li>
+              <li><a href="https://www.linkedin.com/in/priyanka-meena-012939255/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+              <li><a href="https://github.com/Priyanka-meena85" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+              <li><a href="mailto:Priyankameena4656@gmail.com">Priyankameena4656@gmail.com</a></li>
+            </ul>
+          </div>
+        </div>
+
         <div class="footer-inner">
-          <p>Designed & Built by <span class="footer-highlight">Priyanka Meena</span></p>
+          <p>Designed &amp; Engineered by <span class="footer-highlight">Priyanka Meena</span> · Jaipur, India</p>
           <p><a href="https://priyanka-meena-portfolio-xgl3.vercel.app/" target="_blank" rel="noopener noreferrer" style="color:var(--primary); text-decoration:underline;">Live Portfolio</a> · © 2026 All rights reserved.</p>
         </div>
       </div>
@@ -3443,7 +3646,24 @@
         tags: ["React", "Node.js", "Express", "MongoDB", "JWT", "Tailwind CSS", "Vercel"],
         live: "https://kaammitra-blue.vercel.app/",
         git: "https://github.com/Priyanka-meena85",
-        hasRepo: false
+        hasRepo: false,
+        archDiagram: `<svg viewBox="0 0 560 92" width="100%" style="height:auto;" aria-hidden="true">
+          <rect x="6" y="18" width="118" height="56" rx="8" fill="var(--surface-tint)" stroke="var(--primary)" stroke-width="1.5"/>
+          <text x="65" y="42" text-anchor="middle" fill="var(--foreground)" font-size="11" font-weight="700">3-Role Client UI</text>
+          <text x="65" y="58" text-anchor="middle" fill="var(--text-muted)" font-size="9">Customer / Worker / Admin</text>
+          <path d="M128 46 H156" stroke="var(--accent-text)" stroke-width="2" stroke-dasharray="3 2"/>
+          <rect x="158" y="18" width="122" height="56" rx="8" fill="rgba(117,142,183,0.16)" stroke="var(--secondary)" stroke-width="1.5"/>
+          <text x="219" y="42" text-anchor="middle" fill="var(--foreground)" font-size="11" font-weight="700">Express RBAC API</text>
+          <text x="219" y="58" text-anchor="middle" fill="var(--text-muted)" font-size="9">JWT/OTP + IDOR Guard</text>
+          <path d="M284 46 H312" stroke="var(--accent-text)" stroke-width="2" stroke-dasharray="3 2"/>
+          <rect x="314" y="18" width="114" height="56" rx="8" fill="var(--surface-tint)" stroke="var(--primary)" stroke-width="1.5"/>
+          <text x="371" y="42" text-anchor="middle" fill="var(--foreground)" font-size="11" font-weight="700">Job State Machine</text>
+          <text x="371" y="58" text-anchor="middle" fill="var(--text-muted)" font-size="9">Validated Transitions</text>
+          <path d="M432 46 H456" stroke="var(--accent-text)" stroke-width="2" stroke-dasharray="3 2"/>
+          <rect x="458" y="18" width="96" height="56" rx="8" fill="rgba(165,202,210,0.22)" stroke="var(--secondary)" stroke-width="1.5"/>
+          <text x="506" y="42" text-anchor="middle" fill="var(--foreground)" font-size="11" font-weight="700">MongoDB</text>
+          <text x="506" y="58" text-anchor="middle" fill="var(--text-muted)" font-size="9">Indexed Collections</text>
+        </svg>`
       },
       optical_hub: {
         image: "./theopticalhub.jpg",
@@ -3469,7 +3689,24 @@
         tags: ["Tailwind CSS", "JavaScript", "REST APIs", "Firebase Auth", "PWA", "AI Receptionist", "WhatsApp Automation"],
         live: "https://arolin.vercel.app/",
         git: "https://github.com/Priyanka-meena85",
-        hasRepo: false
+        hasRepo: false,
+        archDiagram: `<svg viewBox="0 0 560 92" width="100%" style="height:auto;" aria-hidden="true">
+          <rect x="6" y="18" width="112" height="56" rx="8" fill="var(--surface-tint)" stroke="var(--primary)" stroke-width="1.5"/>
+          <text x="62" y="42" text-anchor="middle" fill="var(--foreground)" font-size="11" font-weight="700">Patient / Reception</text>
+          <text x="62" y="58" text-anchor="middle" fill="var(--text-muted)" font-size="9">EN/HI + PWA Shell</text>
+          <path d="M122 46 H150" stroke="var(--accent-text)" stroke-width="2" stroke-dasharray="3 2"/>
+          <rect x="152" y="18" width="116" height="56" rx="8" fill="rgba(117,142,183,0.16)" stroke="var(--secondary)" stroke-width="1.5"/>
+          <text x="210" y="42" text-anchor="middle" fill="var(--foreground)" font-size="11" font-weight="700">Auth &amp; Triage API</text>
+          <text x="210" y="58" text-anchor="middle" fill="var(--text-muted)" font-size="9">Firebase + JWT/CSRF</text>
+          <path d="M272 46 H300" stroke="var(--accent-text)" stroke-width="2" stroke-dasharray="3 2"/>
+          <rect x="302" y="18" width="116" height="56" rx="8" fill="var(--surface-tint)" stroke="var(--primary)" stroke-width="1.5"/>
+          <text x="360" y="42" text-anchor="middle" fill="var(--foreground)" font-size="11" font-weight="700">OPD Queue Store</text>
+          <text x="360" y="58" text-anchor="middle" fill="var(--text-muted)" font-size="9">8-Doctor Live Tokens</text>
+          <path d="M422 46 H448" stroke="var(--accent-text)" stroke-width="2" stroke-dasharray="3 2"/>
+          <rect x="450" y="18" width="104" height="56" rx="8" fill="rgba(165,202,210,0.22)" stroke="var(--secondary)" stroke-width="1.5"/>
+          <text x="502" y="42" text-anchor="middle" fill="var(--foreground)" font-size="11" font-weight="700">5 Portals &amp; Bot</text>
+          <text x="502" y="58" text-anchor="middle" fill="var(--text-muted)" font-size="9">TV Board + WhatsApp</text>
+        </svg>`
       },
       rentmitra: {
         image: "./rentmitra.jpg",
@@ -3495,7 +3732,24 @@
         tags: ["Next.js", "TypeScript", "AEO / SEO", "JSON-LD", "Closed-Loop QA", "Vercel"],
         live: "https://forgeflow-three-khaki.vercel.app/",
         git: "https://github.com/Priyanka-meena85",
-        hasRepo: false
+        hasRepo: false,
+        archDiagram: `<svg viewBox="0 0 560 92" width="100%" style="height:auto;" aria-hidden="true">
+          <rect x="6" y="18" width="118" height="56" rx="8" fill="var(--surface-tint)" stroke="var(--primary)" stroke-width="1.5"/>
+          <text x="65" y="42" text-anchor="middle" fill="var(--foreground)" font-size="11" font-weight="700">Industrial Specs</text>
+          <text x="65" y="58" text-anchor="middle" fill="var(--text-muted)" font-size="9">7 Sector Taxonomies</text>
+          <path d="M128 46 H156" stroke="var(--accent-text)" stroke-width="2" stroke-dasharray="3 2"/>
+          <rect x="158" y="18" width="122" height="56" rx="8" fill="rgba(117,142,183,0.16)" stroke="var(--secondary)" stroke-width="1.5"/>
+          <text x="219" y="42" text-anchor="middle" fill="var(--foreground)" font-size="11" font-weight="700">AEO Synthesis</text>
+          <text x="219" y="58" text-anchor="middle" fill="var(--text-muted)" font-size="9">Entity &amp; FAQ Mapping</text>
+          <path d="M284 46 H312" stroke="var(--accent-text)" stroke-width="2" stroke-dasharray="3 2"/>
+          <rect x="314" y="18" width="114" height="56" rx="8" fill="var(--surface-tint)" stroke="var(--primary)" stroke-width="1.5"/>
+          <text x="371" y="42" text-anchor="middle" fill="var(--foreground)" font-size="11" font-weight="700">8-Gate Closed QA</text>
+          <text x="371" y="58" text-anchor="middle" fill="var(--text-muted)" font-size="9">Schema Assertions</text>
+          <path d="M432 46 H456" stroke="var(--accent-text)" stroke-width="2" stroke-dasharray="3 2"/>
+          <rect x="458" y="18" width="96" height="56" rx="8" fill="rgba(165,202,210,0.22)" stroke="var(--secondary)" stroke-width="1.5"/>
+          <text x="506" y="42" text-anchor="middle" fill="var(--foreground)" font-size="11" font-weight="700">JSON-LD Output</text>
+          <text x="506" y="58" text-anchor="middle" fill="var(--text-muted)" font-size="9">AI Search Ready</text>
+        </svg>`
       },
       restonexa: {
         image: "./restrosutra.jpg",
@@ -3520,7 +3774,24 @@
         tags: ["Node.js", "Automation", "JSON-LD", "XML Sitemaps", "QA Scripts", "SEO"],
         live: "https://github.com/Priyanka-meena85/auto-fill-json-data",
         git: "https://github.com/Priyanka-meena85/auto-fill-json-data",
-        hasRepo: true
+        hasRepo: true,
+        archDiagram: `<svg viewBox="0 0 560 92" width="100%" style="height:auto;" aria-hidden="true">
+          <rect x="6" y="18" width="118" height="56" rx="8" fill="var(--surface-tint)" stroke="var(--primary)" stroke-width="1.5"/>
+          <text x="65" y="42" text-anchor="middle" fill="var(--foreground)" font-size="11" font-weight="700">JSON Catalog</text>
+          <text x="65" y="58" text-anchor="middle" fill="var(--text-muted)" font-size="9">Structured Datasets</text>
+          <path d="M128 46 H156" stroke="var(--accent-text)" stroke-width="2" stroke-dasharray="3 2"/>
+          <rect x="158" y="18" width="122" height="56" rx="8" fill="rgba(117,142,183,0.16)" stroke="var(--secondary)" stroke-width="1.5"/>
+          <text x="219" y="42" text-anchor="middle" fill="var(--foreground)" font-size="11" font-weight="700">Node Worker</text>
+          <text x="219" y="58" text-anchor="middle" fill="var(--text-muted)" font-size="9">Template + JSON-LD</text>
+          <path d="M284 46 H312" stroke="var(--accent-text)" stroke-width="2" stroke-dasharray="3 2"/>
+          <rect x="314" y="18" width="114" height="56" rx="8" fill="var(--surface-tint)" stroke="var(--primary)" stroke-width="1.5"/>
+          <text x="371" y="42" text-anchor="middle" fill="var(--foreground)" font-size="11" font-weight="700">Sitemap &amp; QA</text>
+          <text x="371" y="58" text-anchor="middle" fill="var(--text-muted)" font-size="9">Canonical XML + Checks</text>
+          <path d="M432 46 H456" stroke="var(--accent-text)" stroke-width="2" stroke-dasharray="3 2"/>
+          <rect x="458" y="18" width="96" height="56" rx="8" fill="rgba(165,202,210,0.22)" stroke="var(--secondary)" stroke-width="1.5"/>
+          <text x="506" y="42" text-anchor="middle" fill="var(--foreground)" font-size="11" font-weight="700">50+ Pages/Day</text>
+          <text x="506" y="58" text-anchor="middle" fill="var(--text-muted)" font-size="9">+40% Organic Growth</text>
+        </svg>`
       }
     };
 
@@ -3556,13 +3827,13 @@
 
       const mobileLabel = document.getElementById("mobileThemeLabel");
       if (mobileLabel) {
-        mobileLabel.textContent = isDark ? "☀️ Switch to Light" : "🌙 Switch to Dark";
+        mobileLabel.textContent = isDark ? "Switch to Light" : "Switch to Dark";
       }
 
       const systemStatus = document.getElementById("systemThemeStatus");
       if (systemStatus) {
-        systemStatus.textContent = hasManualOverride 
-          ? `Custom override (${active})` 
+        systemStatus.textContent = hasManualOverride
+          ? `Saved override (${active})`
           : `Auto (System: ${sys})`;
       }
     }
@@ -3571,9 +3842,10 @@
       const current = getActiveTheme();
       const next = current === "dark" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("theme", next); } catch(e) {}
       updateThemeToggleUI();
       if (typeof showToast === "function") {
-        showToast(`Theme switched to ${next === "dark" ? "Dark" : "Light"} Mode ✨`);
+        showToast(`Theme switched to ${next === "dark" ? "Dark" : "Light"} Mode`);
       }
     }
 
@@ -3582,18 +3854,23 @@
       try { localStorage.removeItem("theme"); } catch(e) {}
       updateThemeToggleUI();
       if (typeof showToast === "function") {
-        showToast(`Theme restored to System Configuration (${getSystemTheme().toUpperCase()}) ⚙️`);
+        showToast(`Theme restored to System (${getSystemTheme().toUpperCase()})`);
       }
     }
 
-    // React in real time to OS/browser system theme changes
+    // React in real time to OS/browser system theme changes when no user override is saved
     if (window.matchMedia) {
       window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function(e) {
+        let saved = null;
+        try { saved = localStorage.getItem("theme"); } catch(err) {}
+        if (saved === "light" || saved === "dark") {
+          updateThemeToggleUI();
+          return;
+        }
         document.documentElement.removeAttribute("data-theme");
-        try { localStorage.removeItem("theme"); } catch(err) {}
         updateThemeToggleUI();
         if (typeof showToast === "function") {
-          showToast(`System theme changed: Now in ${e.matches ? "Dark" : "Light"} Mode ⚙️`);
+          showToast(`System theme changed: ${e.matches ? "Dark" : "Light"} Mode`);
         }
       });
     }
@@ -3669,51 +3946,8 @@
     }
     window.addEventListener("scroll", updateScrollspy, { passive: true });
 
-    // 3. Typewriter Effect
-    const roles = [
-      "Full-Stack Software Engineer",
-      "Next.js & Node.js Specialist",
-      "Production SaaS Systems Builder",
-      "API & Cloud Automation Architect"
-    ];
-    let roleIdx = 0;
-    let charIdx = 0;
-    let isDeleting = false;
-    const typeSpeed = 85;
-    const delSpeed = 40;
-    const pauseDelay = 1800;
-
-    function runTypewriter() {
-      const roleText = roles[roleIdx];
-      const elem = document.getElementById("typewriter-text");
-      if (!elem) return;
-
-      if (isDeleting) {
-        elem.textContent = roleText.substring(0, charIdx - 1);
-        charIdx--;
-      } else {
-        elem.textContent = roleText.substring(0, charIdx + 1);
-        charIdx++;
-      }
-
-      if (!isDeleting && charIdx === roleText.length) {
-        isDeleting = true;
-        setTimeout(runTypewriter, pauseDelay);
-      } else if (isDeleting && charIdx === 0) {
-        isDeleting = false;
-        roleIdx = (roleIdx + 1) % roles.length;
-        setTimeout(runTypewriter, 300);
-      } else {
-        setTimeout(runTypewriter, isDeleting ? delSpeed : typeSpeed);
-      }
-    }
+    // 3. Reduced Motion Preference
     const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReducedMotion) {
-      const twEl = document.getElementById("typewriter-text");
-      if (twEl) twEl.textContent = roles[0];
-    } else {
-      runTypewriter();
-    }
 
     // 4. Mouse-tracking Spotlight Glow
     document.querySelectorAll(".spotlight-card").forEach(card => {
@@ -3851,12 +4085,15 @@
       const grid = document.getElementById("projectsGrid");
       if (grid) {
         grid.classList.toggle("is-filtered", category !== "all");
+        grid.classList.toggle("is-two-col", category === "flagship" || category === "ai");
       }
 
       const cards = document.querySelectorAll(".project-card");
       cards.forEach(card => {
         const cardCategory = card.getAttribute("data-category");
-        if (category === "all" || cardCategory === category) {
+        const isFeatured = card.getAttribute("data-featured") === "true";
+        const match = category === "all" || (category === "flagship" ? isFeatured : cardCategory === category);
+        if (match) {
           card.classList.remove("hidden");
           card.style.animation = "fadeInUp 0.4s ease forwards";
         } else {
@@ -3915,8 +4152,8 @@
 
       showToast(
         projectMatches > 0
-          ? `Showing ${projectMatches} project${projectMatches === 1 ? "" : "s"} with ${techName} ✨`
-          : `Highlighted ${expMatches} experience role${expMatches === 1 ? "" : "s"} using ${techName} ✨`
+          ? `Showing ${projectMatches} project${projectMatches === 1 ? "" : "s"} with ${techName}`
+          : `Highlighted ${expMatches} experience role${expMatches === 1 ? "" : "s"} using ${techName}`
       );
     }
 
@@ -3963,6 +4200,18 @@
       document.getElementById("modalTechOverview").textContent = data.overview;
       document.getElementById("modalScope").textContent = data.scope;
       document.getElementById("modalTradeoff").textContent = data.tradeoff;
+
+      const archWrap = document.getElementById("modalArchWrap");
+      const archDiagram = document.getElementById("modalArchDiagram");
+      if (archWrap && archDiagram) {
+        if (data.archDiagram) {
+          archDiagram.innerHTML = data.archDiagram;
+          archWrap.classList.add("visible");
+        } else {
+          archDiagram.innerHTML = "";
+          archWrap.classList.remove("visible");
+        }
+      }
 
       const tagsContainer = document.getElementById("modalTags");
       tagsContainer.innerHTML = "";
@@ -4046,7 +4295,7 @@ ${email}`;
       const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=Priyankameena4656@gmail.com&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       window.open(gmailUrl, "_blank", "noopener,noreferrer");
       closeAccessibleModal(contactModal);
-      showToast("Opened Gmail compose draft ✉️");
+      showToast("Opened Gmail compose draft");
     }
 
     function openMailtoDraft() {
@@ -4055,7 +4304,7 @@ ${email}`;
       const { subject, body } = getContactDraftValues();
       window.location.href = `mailto:Priyankameena4656@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       closeAccessibleModal(contactModal);
-      showToast("Opening your default mail app... ✉️");
+      showToast("Opening your default mail app...");
     }
 
     function copyDraftMessage() {
@@ -4066,14 +4315,14 @@ ${email}`;
 
 ${msg}`;
       navigator.clipboard.writeText(fullText).then(() => {
-        showToast("Draft message copied to clipboard! 📋");
+        showToast("Draft message copied to clipboard!");
       });
     }
 
     // 11. Clipboard Toast Notifications
     function copyContact(text, label) {
       navigator.clipboard.writeText(text).then(() => {
-        showToast(`${label} copied to clipboard! 📋`);
+        showToast(`${label} copied to clipboard!`);
       }).catch(() => {
         showToast(`Could not copy, please copy manually.`);
       });

@@ -9,12 +9,13 @@ DESIGN & THEME
 --------------
 - Visual Palette:
   * Background: #f5f0f6 (subtle lavender/plum tint)
+  * Alternate Section Band: #ede5f0 (crisp alternating light tint + hairline divider)
   * Foreground: #2d2438 (deep plum/dark violet)
   * Primary: #8a5082 (signature plum/berry)
-  * Primary Light / Accent Muted: #6f5f90
-  * Secondary: #758eb7 (soft slate blue)
-  * Accent: #ff7b89 (coral pink)
-  * Tertiary: #a5cad2 (pastel cyan/teal)
+  * Primary Light / Accent Muted: #5d5078
+  * Secondary: #5e79a6 (accessible slate blue)
+  * Accent / Accessible Text: #ff7b89 / #c9495a (WCAG AA coral)
+  * Tertiary: #7baab5 (accessible seafoam teal)
   * Card Background: #ffffff
   * Card Border: #e0d5e3
 
@@ -34,13 +35,14 @@ INTERACTIVE & ENGAGEMENT FEATURES ADDED
 4. Mouse-Tracking Spotlight Glow:
    - Radial illumination follows mouse movement across project, stat, experience, and contact cards.
 5. Animated Number Counters (CountUp):
-   - Stat figures (3+ SaaS Platforms, 85+ Lighthouse CWV, 3 Enterprise Orgs, 40% Traffic Gain) smoothly count up when scrolled into view.
-6. Interactive Project Category Filtering:
-   - Filter buttons (All Projects, Full-Stack & SaaS, AI & Automation) with smooth animated card transitions.
+   - Stat figures (3 Enterprise SaaS Products, 6+ Live Deployed Apps, 3 Engineering Orgs, 50+ Pages/Day Automated) smoothly count up when scrolled into view.
+6. Interactive Project Category Filtering & Flagship Showcase:
+   - 6-track desktop grid showcasing 4 Highlighted Flagships in a 2x2 layout (AroClin, KaamMitra, ForgeFlow, AI Content Automation Engine) above a 3-column supporting row (RestoNexa, The Optical Hub, RentMitraa).
+   - Filter buttons (All Projects, Flagships (4), Full-Stack & SaaS, AI & Automation) with balanced 2-column & 3-column grid transitions.
 7. Interactive Tech Stack Highlighting:
    - Clicking any technology button/tag filters and highlights matching projects (and experience roles) with a persistent "Clear" banner.
 8. Project Quick-View & Architecture Modal:
-   - "System Architecture & Specs" button on every project card opens an accessible dialog detailing system architecture, System Scope, Key Engineering Tradeoff, and direct links.
+   - "System Architecture & Specs" button on every project card opens an accessible dialog detailing system architecture, inline SVG data-flow diagrams for all 4 Flagships, System Scope, Key Engineering Tradeoff, and direct links.
 9. Interactive Direct Contact Message Composer:
    - Accessible modal dialog allows visitors to compose inquiries with 1-click Gmail Web compose, default mail app launch, or draft clipboard copying.
 10. Quick "Copy to Clipboard" with Floating Toast Notifications:
@@ -69,12 +71,13 @@ LINKS WIRED IN
 Live Portfolio: https://priyanka-meena-portfolio-xgl3.vercel.app/
 LinkedIn: https://www.linkedin.com/in/priyanka-meena-012939255/
 GitHub:   https://github.com/Priyanka-meena85
-KaamMitra (Live Demo):       https://kaammitra-blue.vercel.app/
-The Optical Hub (Live Demo): https://theopticalhub.vercel.app/
-AroClin (Live Demo):         https://arolin.vercel.app/
-RentMitraa (Live Demo):      https://rentmitra-ruby.vercel.app/
-ForgeFlow (Live Demo):       https://forgeflow-three-khaki.vercel.app/
-RestoNexa (Live Demo):       https://restrosutra-demo.vercel.app/
-AI Content Automation Engine (GitHub): https://github.com/Priyanka-meena85/auto-fill-json-data
+Flagship 01 · AroClin (Live Demo):     https://arolin.vercel.app/
+Flagship 02 · KaamMitra (Live Demo):   https://kaammitra-blue.vercel.app/
+Flagship 03 · ForgeFlow (Live Demo):   https://forgeflow-three-khaki.vercel.app/
+Flagship 04 · AI Content Automation Engine (GitHub): https://github.com/Priyanka-meena85/auto-fill-json-data
+RestoNexa (Live Demo):                 https://restrosutra-demo.vercel.app/
+The Optical Hub (Live Demo):           https://theopticalhub.vercel.app/
+RentMitraa (Live Demo):                https://rentmitra-ruby.vercel.app/
 Location: Jaipur, Rajasthan, India
 Email:    Priyankameena4656@gmail.com
+Footer:   Live Portfolio (https://priyanka-meena-portfolio-xgl3.vercel.app/) · Designed & Engineered by Priyanka Meena · © 2026 All rights reserved.

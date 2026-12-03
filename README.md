@@ -13,7 +13,7 @@ Building scalable, resilient web platforms, high-performance REST architectures,
 
 ---
 
-[Explore Projects](#-featured-production-projects) • [Key Features](#-portfolio-engineering--interactive-features) • [Tech Stack](#-technical-skills--stack) • [Work Experience](#-professional-experience) • [Deployment Guide](#-quick-start--deployment) • [Contact](#-get-in-touch)
+[Explore Projects](#-highlighted-flagship--shipped-projects) • [Key Features](#-portfolio-engineering--interactive-features) • [Tech Stack](#-technical-skills--stack) • [Work Experience](#-professional-experience) • [Deployment Guide](#-quick-start--deployment) • [Contact](#-get-in-touch)
 
 ---
 
@@ -34,63 +34,23 @@ This repository hosts the official personal portfolio of **Priyanka Meena**. Eng
 
 ---
 
-## 🚀 Featured Production Projects
+## 🚀 Highlighted Flagship & Shipped Projects
+
+### Flagship Showcase (2×2 Grid)
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <h3 align="center">🛠️ KaamMitra — Bharat-First Service Marketplace</h3>
-      <p align="center">
-        <a href="https://kaammitra-blue.vercel.app/" target="_blank">
-          <img src="./kaammitra.jpg" alt="KaamMitra Screenshot" width="100%" style="border-radius: 8px; border: 1px solid #e0d5e3;" />
-        </a>
-      </p>
-      <p><b>Description:</b> Full-stack service marketplace connecting verified blue-collar workers with local customers.</p>
-      <ul>
-        <li><b>Auth & Security:</b> OTP authentication, role-based workflows, and IDOR protection.</li>
-        <li><b>State Machine:</b> Real-time service booking & status transitions.</li>
-      </ul>
-      <p>
-        <b>Tech Stack:</b> 
-        <code>React</code> <code>Node.js</code> <code>Express</code> <code>MongoDB</code> <code>JWT</code> <code>Vercel</code>
-      </p>
-      <p align="center">
-        <a href="https://kaammitra-blue.vercel.app/"><b>🌐 Live Demo</b></a>
-      </p>
-    </td>
-    <td width="50%" valign="top">
-      <h3 align="center">👓 The Optical Hub — Eyewear & Vision Care</h3>
-      <p align="center">
-        <a href="https://theopticalhub.vercel.app/" target="_blank">
-          <img src="./theopticalhub.jpg" alt="The Optical Hub Screenshot" width="100%" style="border-radius: 8px; border: 1px solid #e0d5e3;" />
-        </a>
-      </p>
-      <p><b>Description:</b> Full-stack eyewear storefront & vision care platform with Rx Vault, Try-On, and 24/7 AI Assistant.</p>
-      <ul>
-        <li><b>Interactive Tools:</b> Virtual try-on, lens price calculator, Rx Vault & Repair Desk.</li>
-        <li><b>Appointments:</b> Computerized 5-minute eye-test booking with walk-in & AI assistant support.</li>
-      </ul>
-      <p>
-        <b>Tech Stack:</b> 
-        <code>Next.js</code> <code>React</code> <code>TypeScript</code> <code>Tailwind CSS</code> <code>Vercel</code>
-      </p>
-      <p align="center">
-        <a href="https://theopticalhub.vercel.app/"><b>🌐 Live Demo</b></a>
-      </p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3 align="center">🏥 AroClin — Multi-Speciality Clinic & OPD Portal</h3>
+      <h3 align="center">🏥 Flagship 01 · AroClin — Multi-Speciality Clinic &amp; OPD Portal</h3>
       <p align="center">
         <a href="https://arolin.vercel.app/" target="_blank">
           <img src="./clinic-demo.jpg" alt="AroClin Screenshot" width="100%" style="border-radius: 8px; border: 1px solid #e0d5e3;" />
         </a>
       </p>
-      <p><b>Description:</b> Multi-speciality clinic & OPD appointment platform with live token queue, WhatsApp automation, PWA offline support, and multi-role portals.</p>
+      <p><b>Outcome:</b> 5 role-isolated portals (Patient, Doctor, Reception, TV Board, Admin) with live OPD queues &amp; offline PWA.</p>
       <ul>
-        <li><b>24/7 AI & WhatsApp:</b> AI Receptionist for voice/chat callback, 1-tap symptom triage, and instant WhatsApp slot confirmation.</li>
-        <li><b>Multi-Role Gateway:</b> Patient, Doctor, Receptionist, Waiting Room TV Board, and Admin portals across 8 specialists.</li>
+        <li><b>24/7 AI &amp; WhatsApp:</b> AI Receptionist for voice/chat callback, 1-tap symptom triage across 8 specialists, and instant WhatsApp slot confirmation.</li>
+        <li><b>Security &amp; UX:</b> Firebase Auth, JWT/CSRF REST APIs, and bilingual EN/Hinglish interface.</li>
       </ul>
       <p>
         <b>Tech Stack:</b> 
@@ -101,37 +61,37 @@ This repository hosts the official personal portfolio of **Priyanka Meena**. Eng
       </p>
     </td>
     <td width="50%" valign="top">
-      <h3 align="center">🏠 RentMitraa — Verified Rental Platform</h3>
+      <h3 align="center">🛠️ Flagship 02 · KaamMitra — Bharat-First Service Marketplace</h3>
       <p align="center">
-        <a href="https://rentmitra-ruby.vercel.app/" target="_blank">
-          <img src="./rentmitra.jpg" alt="RentMitraa Screenshot" width="100%" style="border-radius: 8px; border: 1px solid #e0d5e3;" />
+        <a href="https://kaammitra-blue.vercel.app/" target="_blank">
+          <img src="./kaammitra.jpg" alt="KaamMitra Screenshot" width="100%" style="border-radius: 8px; border: 1px solid #e0d5e3;" />
         </a>
       </p>
-      <p><b>Description:</b> Zero-brokerage verified home & shop rental marketplace for Delhi-NCR.</p>
+      <p><b>Outcome:</b> End-to-end service booking across Customer, Worker &amp; Admin portals with JWT/OTP auth and IDOR protection.</p>
       <ul>
-        <li><b>Comparison Engine:</b> Side-by-side rent, deposit, amenities & scorecard comparison.</li>
-        <li><b>Digital Flow:</b> ₹2,000 instant token lock, 24h digital agreements, Tenant & Agent portals.</li>
+        <li><b>Auth &amp; Security:</b> Stateless JWT + OTP authentication, 3-role RBAC workflows, and IDOR/SQLi hardening.</li>
+        <li><b>State Machine:</b> Validated finite state-machine job lifecycle &amp; real-time status transitions.</li>
       </ul>
       <p>
         <b>Tech Stack:</b> 
-        <code>Next.js</code> <code>React</code> <code>Tailwind CSS</code> <code>Node.js</code> <code>Vercel</code>
+        <code>React</code> <code>Node.js</code> <code>Express</code> <code>MongoDB</code> <code>JWT</code> <code>Vercel</code>
       </p>
       <p align="center">
-        <a href="https://rentmitra-ruby.vercel.app/"><b>🌐 Live Demo</b></a>
+        <a href="https://kaammitra-blue.vercel.app/"><b>🌐 Live Demo</b></a>
       </p>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <h3 align="center">⚡ ForgeFlow — Industrial SEO & AEO Engine</h3>
+      <h3 align="center">⚡ Flagship 03 · ForgeFlow — Industrial SEO &amp; AEO Engine</h3>
       <p align="center">
         <a href="https://forgeflow-three-khaki.vercel.app/" target="_blank">
           <img src="./forgeflow.jpg" alt="ForgeFlow Screenshot" width="100%" style="border-radius: 8px; border: 1px solid #e0d5e3;" />
         </a>
       </p>
-      <p><b>Description:</b> Enterprise industrial content & Answer Engine Optimization (AEO) platform for equipment manufacturers.</p>
+      <p><b>Outcome:</b> 8 automated QA validation gates &amp; native JSON-LD emission across 7 heavy-industry engineering taxonomies.</p>
       <ul>
-        <li><b>AEO & QA:</b> 7 heavy-sector taxonomies, 8 automated closed-loop QA checks & JSON-LD schemas.</li>
+        <li><b>AEO &amp; QA:</b> Closed-loop automated verification prior to Schema.org JSON-LD output.</li>
         <li><b>AI Visibility:</b> Native optimization for Google AI Overviews, ChatGPT, and Perplexity.</li>
       </ul>
       <p>
@@ -143,34 +103,11 @@ This repository hosts the official personal portfolio of **Priyanka Meena**. Eng
       </p>
     </td>
     <td width="50%" valign="top">
-      <h3 align="center">🍽️ RestoNexa — Complete Restaurant OS</h3>
-      <p align="center">
-        <a href="https://restrosutra-demo.vercel.app/" target="_blank">
-          <img src="./restrosutra.jpg" alt="RestoNexa Screenshot" width="100%" style="border-radius: 8px; border: 1px solid #e0d5e3;" />
-        </a>
-      </p>
-      <p><b>Description:</b> Full-stack 0%-commission restaurant operating system for QR table ordering, kitchen workflows, and multi-branch billing.</p>
+      <h3 align="center">🤖 Flagship 04 · AI Content Automation Engine</h3>
+      <p><b>Outcome:</b> Automates 50+ production pages/day with JSON-LD &amp; XML sitemaps, driving +40% organic traffic.</p>
       <ul>
-        <li><b>Dine-In & KDS:</b> QR table ordering with 100m geofence lock, 1-tap waiter calls & live KDS prep timers.</li>
-        <li><b>Growth & POS:</b> Auto stock-outs, loyalty stamps, WhatsApp retention offers, table booking & Z-Reports.</li>
-      </ul>
-      <p>
-        <b>Tech Stack:</b> 
-        <code>Next.js</code> <code>React</code> <code>TypeScript</code> <code>Tailwind CSS</code> <code>PWA</code>
-      </p>
-      <p align="center">
-        <a href="https://restrosutra-demo.vercel.app/"><b>🌐 Live Demo</b></a>
-      </p>
-    </td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top">
-      <h3 align="center">🤖 AI Content Automation Engine</h3>
-      <p><b>Description:</b> High-throughput Node.js & SEO automation pipeline for dynamic XML sitemaps, JSON-LD microdata, and automated QA validation.</p>
-      <ul>
-        <li><b>Scale:</b> Publishes 50+ structured pages/day with automated QA checks.</li>
-        <li><b>Structured Data:</b> Automated JSON-LD schema injection & catalog auto-fill.</li>
-        <li><b>Impact:</b> Drove +40% organic traffic growth across production platforms.</li>
+        <li><b>Architecture:</b> JSON Catalog &rarr; Node Worker (Templates + JSON-LD) &rarr; Canonical XML Sitemaps &amp; QA &rarr; 50+ Pages/Day.</li>
+        <li><b>Structured Data:</b> Automated Schema.org JSON-LD injection &amp; product catalog auto-fill.</li>
       </ul>
       <p>
         <b>Tech Stack:</b> 
@@ -179,6 +116,43 @@ This repository hosts the official personal portfolio of **Priyanka Meena**. Eng
       <p align="center">
         <a href="https://github.com/Priyanka-meena85/auto-fill-json-data"><b>📂 GitHub Repository</b></a>
       </p>
+    </td>
+  </tr>
+</table>
+
+### Supporting Live Platforms (3-Column Row)
+
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <h4 align="center">🍽️ RestoNexa — Restaurant OS</h4>
+      <p align="center">
+        <a href="https://restrosutra-demo.vercel.app/" target="_blank">
+          <img src="./restrosutra.jpg" alt="RestoNexa Screenshot" width="100%" style="border-radius: 8px; border: 1px solid #e0d5e3;" />
+        </a>
+      </p>
+      <p>0%-commission QR dine-in with 100m geofence lock, live KDS prep timers, loyalty stamps &amp; Z-Reports.</p>
+      <p align="center"><a href="https://restrosutra-demo.vercel.app/"><b>🌐 Live Demo</b></a></p>
+    </td>
+    <td width="33%" valign="top">
+      <h4 align="center">👓 The Optical Hub — Eyewear &amp; Vision</h4>
+      <p align="center">
+        <a href="https://theopticalhub.vercel.app/" target="_blank">
+          <img src="./theopticalhub.jpg" alt="The Optical Hub Screenshot" width="100%" style="border-radius: 8px; border: 1px solid #e0d5e3;" />
+        </a>
+      </p>
+      <p>Eyewear storefront &amp; vision clinic with virtual try-on, lens price calculator, Rx Vault &amp; AI Assistant.</p>
+      <p align="center"><a href="https://theopticalhub.vercel.app/"><b>🌐 Live Demo</b></a></p>
+    </td>
+    <td width="33%" valign="top">
+      <h4 align="center">🏠 RentMitraa — Verified Rentals</h4>
+      <p align="center">
+        <a href="https://rentmitra-ruby.vercel.app/" target="_blank">
+          <img src="./rentmitra.jpg" alt="RentMitraa Screenshot" width="100%" style="border-radius: 8px; border: 1px solid #e0d5e3;" />
+        </a>
+      </p>
+      <p>Zero-brokerage rental marketplace with scorecard comparison, ₹2,000 token lock &amp; dual Tenant/Agent portals.</p>
+      <p align="center"><a href="https://rentmitra-ruby.vercel.app/"><b>🌐 Live Demo</b></a></p>
     </td>
   </tr>
 </table>
@@ -199,8 +173,8 @@ The portfolio is designed with a signature plum/lavender/coral aesthetic and is 
 │  ✨ Ambient Particle Canvas      │ Physics-driven interactive network  │
 │  🔦 Mouse-Tracking Card Glow     │ Radial spotlight cursor illumination│
 │  🔢 CountUp Number Animations    │ Viewport-triggered statistics count │
-│  🏷️ Multi-Filter Project Tabs    │ Category filtering & tech-tag focus │
-│  🔍 Architecture Quick-View Modal│ Deep-dive metrics, specs & previews │
+│  🏷️ Multi-Filter Project Tabs    │ All, Flagships (4), SaaS, AI + tags │
+│  🔍 Architecture Quick-View Modal│ Inline SVG flows, specs & previews  │
 │  📄 Dedicated /resume Page View  │ Embedded PDF viewer & instant export│
 │  📬 Direct Contact Composer      │ In-browser message builder & toast  │
 │  ⬆️ Back-to-Top Progress Dial    │ SVG circular scroll tracker         │
@@ -214,12 +188,12 @@ The portfolio is designed with a signature plum/lavender/coral aesthetic and is 
 | **Foreground Text** | `#2d2438` (Deep plum obsidian) | `#f4eff7` (Luminous lavender white) |
 | **Primary Brand** | `#8a5082` (Signature plum berry) | `#c27cb7` (Luminous plum rose) |
 | **Primary Light** | `#6f5f90` (Soft iris) | `#a695ce` (Soft iris lavender) |
-| **Secondary** | `#758eb7` (Slate river blue) | `#8ea8d3` (Cornflower slate blue) |
-| **Accent** | `#ff7b89` (Vibrant coral rose) | `#ff8e9b` (Vibrant coral rose) |
-| **Tertiary** | `#a5cad2` (Pastel seafoam teal) | `#aed9e2` (Pastel seafoam teal) |
+| **Secondary** | `#5e79a6` (Accessible slate river) | `#8ea8d3` (Cornflower slate blue) |
+| **Accent / Accessible Text** | `#ff7b89` / `#c9495a` (WCAG AA coral) | `#ff8e9b` / `#ff98a4` (Vibrant coral rose) |
+| **Alternate Section Band** | `#ede5f0` + hairline dividers | `rgba(24, 19, 34, 0.72)` + hairline dividers |
 | **Surface Card** | `#ffffff` (Clean white card) | `#181322` (Deep obsidian plum card) |
 | **Card Border** | `#e0d5e3` (Subtle lilac border) | `#2e243c` (Dark plum border) |
-| **System Sync** | Auto-detects `prefers-color-scheme: dark/light` with 1-click header toggle & `localStorage` persistence |
+| **System Sync & Persistence** | Pre-paint `localStorage` restore + OS `prefers-color-scheme` sync + `Auto` reset |
 
 ---
 
@@ -339,5 +313,5 @@ I'm always open to discussing new opportunities, full-stack engineering roles, o
 * 📍 **Location:** Jaipur, Rajasthan, India
 
 <div align="center">
-<sub>Designed & Developed with ❤️ by <b>Priyanka Meena</b> • © 2026 All Rights Reserved</sub>
+<sub>Designed &amp; Developed with ❤️ by <b>Priyanka Meena</b> • <a href="https://priyanka-meena-portfolio-xgl3.vercel.app/">Live Portfolio</a> • © 2026 All Rights Reserved</sub>
 </div>
