@@ -208,7 +208,7 @@ The portfolio is designed with a signature plum/lavender/coral aesthetic and is 
 ```
 
 ### Dual Theme Design Tokens
-| Token | Light Theme (Present Areena Mahek) | Dark Theme (Midnight Obsidian Plum) |
+| Token | Light Theme (Lavender Mist) | Dark Theme (Midnight Obsidian Plum) |
 | :--- | :--- | :--- |
 | **Background** | `#f5f0f6` (Subtle lavender mist) | `#0f0c15` (Deep midnight plum) |
 | **Foreground Text** | `#2d2438` (Deep plum obsidian) | `#f4eff7` (Luminous lavender white) |
@@ -229,28 +229,27 @@ The portfolio is designed with a signature plum/lavender/coral aesthetic and is 
 journey
     title Engineering & Research Journey
     section GAIL (India) Limited
-      Network Audit & Security: 5: Trainee
+      Water Anomaly Pipeline: 5: Summer Intern
     section DRDO
-      Threat Intelligence Pipeline: 5: Research Intern
+      Crypto & Socket Benchmarking: 5: R&D Intern
     section JRS Innovation
       Next.js Platforms & REST Architecture: 5: Software Engineer Intern
 ```
 
-### 1. Software Engineer Intern — **JRS Innovation**
-*Dec 2025 – Present • Remote / On-Site*
-* Architected responsive full-stack features using **Next.js (App Router)** and **RESTful microservices**.
-* Maintained **85+ Lighthouse score** and strictly optimized Core Web Vitals (LCP, CLS, FID/INP).
-* Partnered with product and design to implement optimized user flows, resulting in a **40% increase in organic user traffic**.
+### 1. Full-Stack Software Engineering Intern — **JRS Innovation Pvt. Ltd.**
+*Feb 2026 – Present • Jaipur, Rajasthan*
+* Designed and built RESTful APIs on **Node.js/Express** integrated with **Next.js (SSR/ISR)** frontends across 3 live production platforms (**OxMaint AI, iFactory AI, FleetRabbit**), raising Lighthouse Performance to **85+** and holding Core Web Vitals within passing thresholds.
+* Architected a high-throughput **Node.js content automation pipeline** (dynamic XML sitemaps, JSON-LD schema injection, automated QA validation) publishing **50+ pages/day** and driving a **40% organic traffic surge**.
+* Engineered internal analytics dashboards integrating Google Search Console and Ahrefs APIs to automate daily KPI reporting.
 
-### 2. Research Intern — **DRDO (Defence Research and Development Organisation)**
-*June 2024 – July 2024 • Jodhpur, India*
-* Developed automated network vulnerability assessment scripts and threat intelligence aggregators using **Python**.
-* Decreased reporting latency by **60%** through streamlined data collection, log parsing, and structured report synthesis.
+### 2. Research & Development Intern — **DRDO (Defence Research and Development Organisation)**
+*Jul 2025 – Sep 2025 • New Delhi, India*
+* Prototyped a server-client socket communication module for reliable, low-latency telemetry data exchange under simulated packet-loss conditions.
+* Benchmarked **AES-256, RSA, and ECC** cryptographic algorithms across latency, computational throughput, and key-exchange overhead for constrained-hardware deployments.
 
-### 3. Technical Trainee — **GAIL (India) Limited**
-*June 2023 – July 2023 • Jaipur, India*
-* Conducted system and network infrastructure audits for mission-critical pipeline monitoring systems.
-* Documented enterprise disaster-recovery workflows and assisted in protocol compliance audits.
+### 3. Software Engineering Trainee (Summer Intern) — **GAIL (India) Limited**
+*May 2025 – Jul 2025 • Jaipur, Rajasthan*
+* Engineered an automated water-consumption monitoring pipeline using **Python and SQL** with statistical anomaly detection and interactive dashboards, flagging irregular usage patterns in near real time.
 
 ---
 
@@ -322,6 +321,7 @@ priyanka-portfolio/
 ├── rentmitra.jpg       # High-resolution production screenshot for RentMitraa
 ├── forgeflow.jpg       # High-resolution production screenshot for ForgeFlow
 ├── restrosutra.jpg     # High-resolution production screenshot for RestoNexa
+├── og-preview.jpg      # Social sharing OpenGraph / Twitter preview image
 ├── README.md           # Executive project presentation & documentation (this file)
 └── README.txt          # Plaintext offline quick-reference notes
 ```
