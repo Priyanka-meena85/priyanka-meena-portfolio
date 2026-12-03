@@ -30,7 +30,7 @@ This repository hosts the official personal portfolio of **Priyanka Meena**. Eng
 | **Lighthouse Score** | `85+ / 100` | Consistent Core Web Vitals (LCP < 2.0s, CLS < 0.05) across platforms |
 | **Production Deliveries** | `6+ Platforms` | Scaled SaaS, industrial compliance tools, and AI automation engines |
 | **Organic Traffic Growth** | `+40%` | Achieved through semantic HTML5, Next.js SSR/SSG, and mobile-first UX |
-| **Bundle Architecture** | `0 Build Steps` | Standalone HTML (`~1.03 MB`) with externalized JPEGs/PNGs & CI checks |
+| **Bundle Architecture** | `0 Build Steps` | Standalone HTML (`~273 KB`) with externalized JPEGs/PNGs, Frontend ATS PDF resume & CI checks |
 
 ---
 
@@ -190,7 +190,7 @@ The portfolio is designed with a signature plum/lavender/coral aesthetic and is 
 │  🔍 Tabbed Architecture Modal    │ Overview, SVG Flow, Decisions & Sim  │
 │  🔎 Quick Command Palette (⌘K)   │ Desktop Navbar & Mobile Drawer Search  │
 │  🐙 Top 6 Open-Source Repo Lab   │ Under Education + CS Foundations 2-Col │
-│  📄 Dedicated /resume Page View  │ Embedded PDF viewer & instant export│
+│  📄 Dedicated /resume Page View  │ Pure resume sheet + 1-click PDF   │
 │  📬 Direct Contact & Readiness   │ Target Role Banner, Composer & Toast│
 │  ⬆️ Back-to-Top Progress Dial    │ SVG circular scroll tracker         │
 └────────────────────────────────────────────────────────────────────────┘

@@ -56,8 +56,8 @@ INTERACTIVE & ENGAGEMENT FEATURES ADDED
     - Circular SVG progress ring that fills as the page is scrolled and smoothly returns to top on click.
 12. Competency Tier Cards, Stack Quickbar & Recruiter Conversion Sections:
     - Proof-backed engineering competency cards paired with a scannable Core Stack Quickbar (`#skills`), integrated Production & Research Pedigree footer inside Hero (`#orgProofStrip`), About-first narrative flow (`Hero -> About -> Flagships -> Experience -> Playbook -> Skills -> Endorsements -> Education & Open Source -> Contact`), de-boxed editorial hairline Engineering Playbook with dark terminal Case Study contrast (`#playbook`), 2-column Education & CS Foundations grid (`#education`), and Role Readiness banner (`#contact`).
-13. Dedicated Resume View:
-    - Preserved /resume view with working embedded PDF preview and high-fidelity download.
+13. Dedicated Resume View & Frontend ATS PDF:
+    - /resume view renders a clean chrome-free single resume sheet (#resumeFallbackDoc) and downloads Priyanka_Meena_Frontend_Resume.pdf (RESUME_PDF_B64) tailored to Frontend Engineering (Next.js, React, TypeScript, Tailwind CSS, Core Web Vitals, Accessibility) across Flagship & UI projects (zero grades shown).
 14. Production Project Screenshots:
     - KaamMitra, The Optical Hub, AroClin, RentMitraa, ForgeFlow, and RestoNexa cards feature lazy-loaded web app screenshots (local JPEG assets) with smooth zoom hover and modal preview, alongside an inline SVG architecture diagram for AI Content Automation Engine.
 15. Recommendations:
