@@ -5,7 +5,7 @@
 ### **Full-Stack Software Engineer & AI Systems Developer**
 Building scalable, resilient web platforms, high-performance REST architectures, and intelligent AI automation engines.
 
-[![Portfolio Status](https://img.shields.io/badge/Status-Live%20%26%20Active-success?style=for-the-badge&logo=vercel&logoColor=white)](https://kaammitra-blue.vercel.app/)
+[![Portfolio Status](https://img.shields.io/badge/Status-Live%20%26%20Active-success?style=for-the-badge&logo=vercel&logoColor=white)](https://priyanka-meena-portfolio-xgl3.vercel.app/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](LICENSE)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Priyanka%20Meena-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/priyanka-meena-012939255/)
 [![GitHub](https://img.shields.io/badge/GitHub-Priyanka--meena85-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Priyanka-meena85)
@@ -28,7 +28,7 @@ This repository hosts the official personal portfolio of **Priyanka Meena**. Eng
 | :--- | :---: | :--- |
 | **Experience** | `1.5+ Years` | Building production web applications, enterprise audits & AI pipelines |
 | **Lighthouse Score** | `85+ / 100` | Consistent Core Web Vitals (LCP < 2.0s, CLS < 0.05) across platforms |
-| **Production Deliveries** | `5+ Platforms` | Scaled SaaS, industrial compliance tools, and AI automation engines |
+| **Production Deliveries** | `6+ Platforms` | Scaled SaaS, industrial compliance tools, and AI automation engines |
 | **Organic Traffic Growth** | `+40%` | Achieved through semantic HTML5, Next.js SSR/SSG, and mobile-first UX |
 | **Bundle Architecture** | `0 Build Steps` | Single standalone HTML bundle with embedded base64 assets & resume |
 
@@ -81,23 +81,23 @@ This repository hosts the official personal portfolio of **Priyanka Meena**. Eng
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <h3 align="center">🏥 CareWell Clinic — OPD & AI Receptionist</h3>
+      <h3 align="center">🏥 AroClin — Multi-Speciality Clinic & OPD Portal</h3>
       <p align="center">
-        <a href="https://clinic-demo-self-xi.vercel.app/" target="_blank">
-          <img src="./clinic-demo.jpg" alt="CareWell Clinic Screenshot" width="100%" style="border-radius: 8px; border: 1px solid #e0d5e3;" />
+        <a href="https://arolin.vercel.app/" target="_blank">
+          <img src="./clinic-demo.jpg" alt="AroClin Screenshot" width="100%" style="border-radius: 8px; border: 1px solid #e0d5e3;" />
         </a>
       </p>
-      <p><b>Description:</b> Zero-wait healthcare OPD appointment platform with live queue and multi-role portals.</p>
+      <p><b>Description:</b> Multi-speciality clinic & OPD appointment platform with live token queue, WhatsApp automation, PWA offline support, and multi-role portals.</p>
       <ul>
-        <li><b>24/7 AI Assistant:</b> Automated AI Receptionist for booking & patient triage.</li>
-        <li><b>Multi-Role Gateway:</b> Dedicated Patient, Doctor, and Admin portals across 8+ specialists.</li>
+        <li><b>24/7 AI & WhatsApp:</b> AI Receptionist for voice/chat callback, 1-tap symptom triage, and instant WhatsApp slot confirmation.</li>
+        <li><b>Multi-Role Gateway:</b> Patient, Doctor, Receptionist, Waiting Room TV Board, and Admin portals across 8 specialists.</li>
       </ul>
       <p>
         <b>Tech Stack:</b> 
-        <code>Next.js</code> <code>React</code> <code>TypeScript</code> <code>Tailwind CSS</code> <code>AI Assistant</code>
+        <code>Tailwind CSS</code> <code>JavaScript</code> <code>REST APIs</code> <code>Firebase Auth</code> <code>PWA</code> <code>AI Assistant</code>
       </p>
       <p align="center">
-        <a href="https://clinic-demo-self-xi.vercel.app/"><b>🌐 Live Demo</b></a>
+        <a href="https://arolin.vercel.app/"><b>🌐 Live Demo</b></a>
       </p>
     </td>
     <td width="50%" valign="top">
@@ -143,6 +143,28 @@ This repository hosts the official personal portfolio of **Priyanka Meena**. Eng
       </p>
     </td>
     <td width="50%" valign="top">
+      <h3 align="center">🍽️ RestoNexa — Complete Restaurant OS</h3>
+      <p align="center">
+        <a href="https://restrosutra-demo.vercel.app/" target="_blank">
+          <img src="./restrosutra.jpg" alt="RestoNexa Screenshot" width="100%" style="border-radius: 8px; border: 1px solid #e0d5e3;" />
+        </a>
+      </p>
+      <p><b>Description:</b> Full-stack 0%-commission restaurant operating system for QR table ordering, kitchen workflows, and multi-branch billing.</p>
+      <ul>
+        <li><b>Dine-In & KDS:</b> QR table ordering with 100m geofence lock, 1-tap waiter calls & live KDS prep timers.</li>
+        <li><b>Growth & POS:</b> Auto stock-outs, loyalty stamps, WhatsApp retention offers, table booking & Z-Reports.</li>
+      </ul>
+      <p>
+        <b>Tech Stack:</b> 
+        <code>Next.js</code> <code>React</code> <code>TypeScript</code> <code>Tailwind CSS</code> <code>PWA</code>
+      </p>
+      <p align="center">
+        <a href="https://restrosutra-demo.vercel.app/"><b>🌐 Live Demo</b></a>
+      </p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" valign="top">
       <h3 align="center">🤖 AI Content Automation Engine</h3>
       <p><b>Description:</b> High-throughput Node.js & SEO automation pipeline for dynamic XML sitemaps, JSON-LD microdata, and automated QA validation.</p>
       <ul>
@@ -296,9 +318,10 @@ priyanka-portfolio/
 ├── index.html          # Complete self-contained portfolio SPA (CSS, JS, Base64 assets)
 ├── kaammitra.jpg       # High-resolution production screenshot for KaamMitra
 ├── theopticalhub.jpg   # High-resolution production screenshot for The Optical Hub
-├── clinic-demo.jpg     # High-resolution production screenshot for CareWell Clinic
+├── clinic-demo.jpg     # High-resolution production screenshot for AroClin
 ├── rentmitra.jpg       # High-resolution production screenshot for RentMitraa
 ├── forgeflow.jpg       # High-resolution production screenshot for ForgeFlow
+├── restrosutra.jpg     # High-resolution production screenshot for RestoNexa
 ├── README.md           # Executive project presentation & documentation (this file)
 └── README.txt          # Plaintext offline quick-reference notes
 ```
@@ -309,6 +332,7 @@ priyanka-portfolio/
 
 I'm always open to discussing new opportunities, full-stack engineering roles, or AI product collaborations:
 
+* 🌐 **Live Portfolio:** [priyanka-meena-portfolio-xgl3.vercel.app](https://priyanka-meena-portfolio-xgl3.vercel.app/)
 * 💼 **LinkedIn:** [linkedin.com/in/priyanka-meena-012939255](https://www.linkedin.com/in/priyanka-meena-012939255/)
 * 🐙 **GitHub:** [github.com/Priyanka-meena85](https://github.com/Priyanka-meena85)
 * 📧 **Email:** [Priyankameena4656@gmail.com](mailto:Priyankameena4656@gmail.com)
