@@ -1,0 +1,47 @@
+name: Verify Portfolio Integrity
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Validate HTML scripts, local assets, ARIA landmarks, and protected resume
+        run: |
+          node -e '
+          const fs = require("fs");
+          const vm = require("vm");
+          const html = fs.readFileSync("index.html", "utf8");
+
+          const scripts = [...html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/gi)];
+          const jsScripts = scripts.filter(m => !/type=["']application\/ld\+json["']/i.test(m[1]));
+          const ldScripts = scripts.filter(m => /type=["']application\/ld\+json["']/i.test(m[1]));
+          if (jsScripts.length < 2) throw new Error("Expected at least 2 executable script blocks");
+          if (ldScripts.length < 1) throw new Error("Expected JSON-LD structured data block");
+          jsScripts.forEach((m, i) => new vm.Script(m[2], { filename: `script-${i}.js` }));
+          ldScripts.forEach((m) => JSON.parse(m[2]));
+
+          const assets = [...html.matchAll(/(?:src|href)="\.\/([^"]+)"/g)].map(m => m[1]);
+          const missing = assets.filter(f => !fs.existsSync(f));
+          if (missing.length) throw new Error("Missing local assets: " + missing.join(", "));
+
+          if (!html.includes("id=\"resumeView\"") || !html.includes("const RESUME_PDF_B64 = ")) {
+            throw new Error("Protected resume view missing");
+          }
+          if (!html.includes("id=\"main-content\"") || !html.includes("class=\"skip-link\"")) {
+            throw new Error("Accessibility landmarks missing");
+          }
+          console.log("All portfolio checks passed:", { scripts: scripts.length, assetsChecked: assets.length });
+          '

@@ -30,7 +30,7 @@ This repository hosts the official personal portfolio of **Priyanka Meena**. Eng
 | **Lighthouse Score** | `85+ / 100` | Consistent Core Web Vitals (LCP < 2.0s, CLS < 0.05) across platforms |
 | **Production Deliveries** | `6+ Platforms` | Scaled SaaS, industrial compliance tools, and AI automation engines |
 | **Organic Traffic Growth** | `+40%` | Achieved through semantic HTML5, Next.js SSR/SSG, and mobile-first UX |
-| **Bundle Architecture** | `0 Build Steps` | Single standalone HTML bundle with embedded base64 assets & resume |
+| **Bundle Architecture** | `0 Build Steps` | Standalone HTML (`~1.03 MB`) with externalized JPEGs/PNGs & CI checks |
 
 ---
 
@@ -57,7 +57,8 @@ This repository hosts the official personal portfolio of **Priyanka Meena**. Eng
         <code>Tailwind CSS</code> <code>JavaScript</code> <code>REST APIs</code> <code>Firebase Auth</code> <code>PWA</code> <code>AI Assistant</code>
       </p>
       <p align="center">
-        <a href="https://arolin.vercel.app/"><b>🌐 Live Demo</b></a>
+        <a href="https://arolin.vercel.app/"><b>🌐 Live Demo</b></a> •
+        <a href="https://github.com/Priyanka-meena85/aroclin"><b>📂 GitHub Source</b></a>
       </p>
     </td>
     <td width="50%" valign="top">
@@ -77,7 +78,8 @@ This repository hosts the official personal portfolio of **Priyanka Meena**. Eng
         <code>React</code> <code>Node.js</code> <code>Express</code> <code>MongoDB</code> <code>JWT</code> <code>Vercel</code>
       </p>
       <p align="center">
-        <a href="https://kaammitra-blue.vercel.app/"><b>🌐 Live Demo</b></a>
+        <a href="https://kaammitra-blue.vercel.app/"><b>🌐 Live Demo</b></a> •
+        <a href="https://github.com/Priyanka-meena85/kaammitra"><b>📂 GitHub Source</b></a>
       </p>
     </td>
   </tr>
@@ -99,7 +101,8 @@ This repository hosts the official personal portfolio of **Priyanka Meena**. Eng
         <code>Next.js</code> <code>TypeScript</code> <code>AEO / SEO</code> <code>JSON-LD</code> <code>Automation</code>
       </p>
       <p align="center">
-        <a href="https://forgeflow-three-khaki.vercel.app/"><b>🌐 Live Demo</b></a>
+        <a href="https://forgeflow-three-khaki.vercel.app/"><b>🌐 Live Demo</b></a> •
+        <a href="https://github.com/Priyanka-meena85/forgeflow"><b>📂 GitHub Source</b></a>
       </p>
     </td>
     <td width="50%" valign="top">
@@ -132,7 +135,10 @@ This repository hosts the official personal portfolio of **Priyanka Meena**. Eng
         </a>
       </p>
       <p>0%-commission QR dine-in with 100m geofence lock, live KDS prep timers, loyalty stamps &amp; Z-Reports.</p>
-      <p align="center"><a href="https://restrosutra-demo.vercel.app/"><b>🌐 Live Demo</b></a></p>
+      <p align="center">
+        <a href="https://restrosutra-demo.vercel.app/"><b>🌐 Live Demo</b></a> •
+        <a href="https://github.com/Priyanka-meena85/restrosutra-demo"><b>📂 GitHub</b></a>
+      </p>
     </td>
     <td width="33%" valign="top">
       <h4 align="center">👓 The Optical Hub — Eyewear &amp; Vision</h4>
@@ -142,7 +148,10 @@ This repository hosts the official personal portfolio of **Priyanka Meena**. Eng
         </a>
       </p>
       <p>Eyewear storefront &amp; vision clinic with virtual try-on, lens price calculator, Rx Vault &amp; AI Assistant.</p>
-      <p align="center"><a href="https://theopticalhub.vercel.app/"><b>🌐 Live Demo</b></a></p>
+      <p align="center">
+        <a href="https://theopticalhub.vercel.app/"><b>🌐 Live Demo</b></a> •
+        <a href="https://github.com/Priyanka-meena85/THE-OPTICAL-HUB"><b>📂 GitHub</b></a>
+      </p>
     </td>
     <td width="33%" valign="top">
       <h4 align="center">🏠 RentMitraa — Verified Rentals</h4>
@@ -152,7 +161,10 @@ This repository hosts the official personal portfolio of **Priyanka Meena**. Eng
         </a>
       </p>
       <p>Zero-brokerage rental marketplace with scorecard comparison, ₹2,000 token lock &amp; dual Tenant/Agent portals.</p>
-      <p align="center"><a href="https://rentmitra-ruby.vercel.app/"><b>🌐 Live Demo</b></a></p>
+      <p align="center">
+        <a href="https://rentmitra-ruby.vercel.app/"><b>🌐 Live Demo</b></a> •
+        <a href="https://github.com/Priyanka-meena85/rentmitra"><b>📂 GitHub</b></a>
+      </p>
     </td>
   </tr>
 </table>
@@ -173,10 +185,13 @@ The portfolio is designed with a signature plum/lavender/coral aesthetic and is 
 │  ✨ Ambient Particle Canvas      │ Physics-driven interactive network  │
 │  🔦 Mouse-Tracking Card Glow     │ Radial spotlight cursor illumination│
 │  🔢 CountUp Number Animations    │ Viewport-triggered statistics count │
-│  🏷️ Multi-Filter Project Tabs    │ All, Flagships (4), SaaS, AI + tags │
-│  🔍 Architecture Quick-View Modal│ Inline SVG flows, specs & previews  │
+│  🧭 Org Pedigree & Playbook      │ Hero Orgs footer + hairline Playbook │
+│  🏷️ Multi-Filter Project Tabs    │ All, Flagships (4), SaaS, AI + Quick │
+│  🔍 Tabbed Architecture Modal    │ Overview, SVG Flow, Decisions & Sim  │
+│  🔎 Quick Command Palette (⌘K)   │ Desktop Navbar & Mobile Drawer Search  │
+│  🐙 Top 6 Open-Source Repo Lab   │ Under Education + CS Foundations 2-Col │
 │  📄 Dedicated /resume Page View  │ Embedded PDF viewer & instant export│
-│  📬 Direct Contact Composer      │ In-browser message builder & toast  │
+│  📬 Direct Contact & Readiness   │ Target Role Banner, Composer & Toast│
 │  ⬆️ Back-to-Top Progress Dial    │ SVG circular scroll tracker         │
 └────────────────────────────────────────────────────────────────────────┘
 ```
@@ -184,16 +199,18 @@ The portfolio is designed with a signature plum/lavender/coral aesthetic and is 
 ### Dual Theme Design Tokens
 | Token | Light Theme (Lavender Mist) | Dark Theme (Midnight Obsidian Plum) |
 | :--- | :--- | :--- |
-| **Background** | `#f5f0f6` (Subtle lavender mist) | `#0f0c15` (Deep midnight plum) |
+| **Background** | `#faf8fc` (Crisp editorial light tint) | `#0f0c15` (Deep midnight plum) |
 | **Foreground Text** | `#2d2438` (Deep plum obsidian) | `#f4eff7` (Luminous lavender white) |
 | **Primary Brand** | `#8a5082` (Signature plum berry) | `#c27cb7` (Luminous plum rose) |
 | **Primary Light** | `#6f5f90` (Soft iris) | `#a695ce` (Soft iris lavender) |
 | **Secondary** | `#5e79a6` (Accessible slate river) | `#8ea8d3` (Cornflower slate blue) |
 | **Accent / Accessible Text** | `#ff7b89` / `#c9495a` (WCAG AA coral) | `#ff8e9b` / `#ff98a4` (Vibrant coral rose) |
-| **Alternate Section Band** | `#ede5f0` + hairline dividers | `rgba(24, 19, 34, 0.72)` + hairline dividers |
-| **Surface Card** | `#ffffff` (Clean white card) | `#181322` (Deep obsidian plum card) |
+| **Alternate Section Band** | `#f2edf7` + hairline dividers | `rgba(24, 19, 34, 0.72)` + hairline dividers |
+| **Surface Card** | `#ffffff` (Clean white card) | `#181322` (Midnight card + `rgba(255,255,255,0.06)` top rim) |
+| **Modal Surface (3-Layer)** | `#ffffff` (Crisp white elevated dialog) | `#201a2d` (Floating plum rim highlight) |
+| **Live Operational Status** | `#15803d` (WCAG AA emerald green dot) | `#4ade80` (Luminous green status pulse) |
 | **Card Border** | `#e0d5e3` (Subtle lilac border) | `#2e243c` (Dark plum border) |
-| **System Sync & Persistence** | Pre-paint `localStorage` restore + OS `prefers-color-scheme` sync + `Auto` reset |
+| **System Sync & Persistence** | Pre-paint `localStorage` restore, OS sync, `clamp()` fluid typography, `01`–`07` mono section kickers & `Person`/`WebSite` JSON-LD |
 
 ---
 
@@ -248,7 +265,7 @@ journey
 
 > *"Priyanka is a dependable and thoughtful full-stack engineer who consistently brings a strong sense of ownership to her work. She played a key role in building high-performance REST APIs and Next.js frontends across our production platforms, keeping Lighthouse performance at 85+ and holding Core Web Vitals to strict standards. Her problem-solving skills, deep architectural understanding, and proactive approach make her a standout engineer."*
 >
-> — **Karan Singh Rathore**, Software Developer @ **JRS Innovation** (July 2026)
+> — [**Karan Singh Rathore**](https://www.linkedin.com/in/ksingh1302/), Software Developer @ **JRS Innovation** (July 2026)
 
 ---
 
@@ -288,16 +305,19 @@ Then visit `http://localhost:8080` in your browser.
 
 ```
 priyanka-portfolio/
-├── index.html          # Complete self-contained portfolio SPA (CSS, JS, Base64 assets)
-├── kaammitra.jpg       # High-resolution production screenshot for KaamMitra
-├── theopticalhub.jpg   # High-resolution production screenshot for The Optical Hub
-├── clinic-demo.jpg     # High-resolution production screenshot for AroClin
-├── rentmitra.jpg       # High-resolution production screenshot for RentMitraa
-├── forgeflow.jpg       # High-resolution production screenshot for ForgeFlow
-├── restrosutra.jpg     # High-resolution production screenshot for RestoNexa
-├── og-preview.jpg      # Social sharing OpenGraph / Twitter preview image
-├── README.md           # Executive project presentation & documentation (this file)
-└── README.txt          # Plaintext offline quick-reference notes
+├── .github/workflows/verify.yml # Automated CI validation for scripts, assets & landmarks
+├── index.html                   # Portfolio SPA (~1.03 MB, CSS/JS + protected #resumeView)
+├── avatar.jpg                   # Externalized Hero portrait image (preloaded)
+├── logo.png                     # Externalized navbar brand & favicon icon
+├── kaammitra.jpg                # Production screenshot for KaamMitra
+├── theopticalhub.jpg            # Production screenshot for The Optical Hub
+├── clinic-demo.jpg              # Production screenshot for AroClin
+├── rentmitra.jpg                # Production screenshot for RentMitraa
+├── forgeflow.jpg                # Production screenshot for ForgeFlow
+├── restrosutra.jpg              # Production screenshot for RestoNexa
+├── og-preview.jpg               # Social sharing OpenGraph / Twitter preview image
+├── README.md                    # Executive project presentation & documentation (this file)
+└── README.txt                   # Plaintext offline quick-reference notes
 ```
 
 ---

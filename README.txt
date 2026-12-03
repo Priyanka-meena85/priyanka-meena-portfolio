@@ -1,15 +1,15 @@
 Priyanka Meena — Portfolio
 ===========================
 
-This is a single self-contained HTML file (index.html).
-It includes all CSS, JavaScript, the profile photo (embedded as base64), and
-the full resume (embedded as base64 PDF) — no build step, no dependencies required.
+This is a single standalone HTML application (index.html) with externalized image assets
+(avatar.jpg, logo.png, and project JPEG screenshots) plus an embedded PDF resume
+and CI verification (.github/workflows/verify.yml) — no build step required.
 
 DESIGN & THEME
 --------------
 - Visual Palette:
-  * Background: #f5f0f6 (subtle lavender/plum tint)
-  * Alternate Section Band: #ede5f0 (crisp alternating light tint + hairline divider)
+  * Background: #faf8fc (crisp editorial light tint)
+  * Alternate Section Band: #f2edf7 (crisp alternating light tint + hairline divider)
   * Foreground: #2d2438 (deep plum/dark violet)
   * Primary: #8a5082 (signature plum/berry)
   * Primary Light / Accent Muted: #5d5078
@@ -25,13 +25,15 @@ INTERACTIVE & ENGAGEMENT FEATURES ADDED
    - Header toggle button (Sun/Moon animated icons) for 1-click theme switching.
    - Automatically adapts to the visitor's OS configuration (`prefers-color-scheme: dark/light`).
    - Remembers preference across browser reloads via `localStorage`.
+   - Desktop navbar Resume CTA + manual-override "Auto" system-theme reset pill alongside Sun/Moon toggle.
+   - Accessible "Skip to main content" landmark, :focus-visible outlines, 3-layer dark modal elevation (#201a2d) with subtle top-edge rim highlights, fluid clamp() typography, 01-07 mono section kickers, Person/WebSite JSON-LD structured data, and emerald live-status dot indicators.
    - Includes full dark mode palette (Midnight Obsidian Plum #0f0c15).
 1. Reading & Scroll Progress Bar:
    - Dynamic 3.5px gradient line at the top of the viewport indicating scroll depth.
 2. Active Navbar Scrollspy:
    - Automatically detects current section in view and highlights the active nav link pill.
 3. Ambient Particle Canvas:
-   - Floating interactive particle mesh in the Hero background reacting to view geometry.
+   - Floating interactive particle mesh in the Hero background that pauses cleanly via IntersectionObserver when scrolled off-screen.
 4. Mouse-Tracking Spotlight Glow:
    - Radial illumination follows mouse movement across project, stat, experience, and contact cards.
 5. Animated Number Counters (CountUp):
@@ -41,16 +43,19 @@ INTERACTIVE & ENGAGEMENT FEATURES ADDED
    - Filter buttons (All Projects, Flagships (4), Full-Stack & SaaS, AI & Automation) with balanced 2-column & 3-column grid transitions.
 7. Interactive Tech Stack Highlighting:
    - Clicking any technology button/tag filters and highlights matching projects (and experience roles) with a persistent "Clear" banner.
-8. Project Quick-View & Architecture Modal:
-   - "System Architecture & Specs" button on every project card opens an accessible dialog detailing system architecture, inline SVG data-flow diagrams for all 4 Flagships, System Scope, Key Engineering Tradeoff, and direct links.
+8. Interactive Tabbed Project Architecture Modal & Flagship Live Simulators:
+   - "System Architecture & Specs" opens an accessible tabbed dialog switching between Overview & Scope, hover-interactive inline SVG data-flow diagrams, Architectural Decision & Hardening notes, and an interactive Live Simulator tab (KaamMitra state-machine/IDOR guard, AroClin 5-portal RBAC switcher, ForgeFlow 8-gate QA runner, and AI Engine batch pipeline), paired with Live Demo & public GitHub source links.
+9. Quick Command Palette (Ctrl+K / Cmd+K) & Interactive Open-Source GitHub Lab:
+   - Navbar Search / ⌘K button opens a keyboard-navigable palette across all 7 featured apps, Top 6 curated GitHub repositories (JavaScript, HTML, TypeScript, Python), sections, and actions.
+   - Interactive GitHub Explorer inside 07 · Education & Open Source supports instant language filtering and live keyword search across the Top 6 curated builds: RankForge-AI, CRM, padavo, hazard-analysis, exam-prep-platform, and FUSION.
 9. Interactive Direct Contact Message Composer:
    - Accessible modal dialog allows visitors to compose inquiries with 1-click Gmail Web compose, default mail app launch, or draft clipboard copying.
 10. Quick "Copy to Clipboard" with Floating Toast Notifications:
     - 1-click email copying with an animated bottom-right toast confirmation.
 11. Floating Back-to-Top Button with Circular Scroll Progress:
     - Circular SVG progress ring that fills as the page is scrolled and smoothly returns to top on click.
-12. Competency Tier Cards & Interactive Tech Filtering:
-    - Proof-backed engineering competency cards paired with keyboard-accessible tool buttons that highlight related projects and experience roles.
+12. Competency Tier Cards, Stack Quickbar & Recruiter Conversion Sections:
+    - Proof-backed engineering competency cards paired with a scannable Core Stack Quickbar (`#skills`), integrated Production & Research Pedigree footer inside Hero (`#orgProofStrip`), About-first narrative flow (`Hero -> About -> Flagships -> Experience -> Playbook -> Skills -> Endorsements -> Education & Open Source -> Contact`), de-boxed editorial hairline Engineering Playbook with dark terminal Case Study contrast (`#playbook`), 2-column Education & CS Foundations grid (`#education`), and Role Readiness banner (`#contact`).
 13. Dedicated Resume View:
     - Preserved /resume view with working embedded PDF preview and high-fidelity download.
 14. Production Project Screenshots:
@@ -71,13 +76,14 @@ LINKS WIRED IN
 Live Portfolio: https://priyanka-meena-portfolio-xgl3.vercel.app/
 LinkedIn: https://www.linkedin.com/in/priyanka-meena-012939255/
 GitHub:   https://github.com/Priyanka-meena85
-Flagship 01 · AroClin (Live Demo):     https://arolin.vercel.app/
-Flagship 02 · KaamMitra (Live Demo):   https://kaammitra-blue.vercel.app/
-Flagship 03 · ForgeFlow (Live Demo):   https://forgeflow-three-khaki.vercel.app/
-Flagship 04 · AI Content Automation Engine (GitHub): https://github.com/Priyanka-meena85/auto-fill-json-data
-RestoNexa (Live Demo):                 https://restrosutra-demo.vercel.app/
-The Optical Hub (Live Demo):           https://theopticalhub.vercel.app/
-RentMitraa (Live Demo):                https://rentmitra-ruby.vercel.app/
+Flagship 01 · AroClin:                  https://arolin.vercel.app/ | https://github.com/Priyanka-meena85/aroclin
+Flagship 02 · KaamMitra:                https://kaammitra-blue.vercel.app/ | https://github.com/Priyanka-meena85/kaammitra
+Flagship 03 · ForgeFlow:                https://forgeflow-three-khaki.vercel.app/ | https://github.com/Priyanka-meena85/forgeflow
+Flagship 04 · AI Content Automation Engine: https://github.com/Priyanka-meena85/auto-fill-json-data
+RestoNexa:                              https://restrosutra-demo.vercel.app/ | https://github.com/Priyanka-meena85/restrosutra-demo
+The Optical Hub:                        https://theopticalhub.vercel.app/ | https://github.com/Priyanka-meena85/THE-OPTICAL-HUB
+RentMitraa:                             https://rentmitra-ruby.vercel.app/ | https://github.com/Priyanka-meena85/rentmitra
+Top 6 Open-Source Repos (Interactive Explorer): RankForge-AI, CRM, padavo, hazard-analysis, exam-prep-platform, FUSION
 Location: Jaipur, Rajasthan, India
 Email:    Priyankameena4656@gmail.com
 Footer:   Live Portfolio (https://priyanka-meena-portfolio-xgl3.vercel.app/) · Designed & Engineered by Priyanka Meena · © 2026 All rights reserved.
