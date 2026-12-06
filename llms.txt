@@ -1,0 +1,24 @@
+# Priyanka Meena — Full-Stack Software Engineer
+
+> Portfolio of Priyanka Meena, a Full-Stack Software Engineer based in Jaipur, India, building scalable, cloud-integrated Next.js, React, TypeScript and Node.js systems for production B2B SaaS platforms. Currently at JRS Innovation Pvt. Ltd.
+
+This is a single-page portfolio. Sections: About, Projects, Experience, Architecture approach, Skills, Recommendations, Education, Contact.
+
+## Main pages
+- [Portfolio](https://priyanka-meena-portfolio-xgl3.vercel.app/): Full portfolio with projects, experience and skills
+- [Resume (PDF)](https://priyanka-meena-portfolio-xgl3.vercel.app/Priyanka_Meena_Frontend_Resume.pdf): Frontend-focused ATS resume
+
+## Projects (live demos)
+- [AroClin OPD Portal](https://arolin.vercel.app/): Multi-speciality clinic and OPD portal with role-isolated portals
+- [KaamMitra](https://kaammitra-blue.vercel.app/): Service marketplace with customer and provider portals
+- [ForgeFlow](https://forgeflow-three-khaki.vercel.app/): Industrial SEO and Answer Engine Optimization content platform
+- [RestoNexa](https://restrosutra-demo.vercel.app/): Offline-first restaurant POS and QR menu PWA
+- [The Optical Hub](https://theopticalhub.vercel.app/): Eyewear storefront with virtual try-on
+- [RentMitraa](https://rentmitra-ruby.vercel.app/): Verified rental platform
+
+## Profiles
+- [GitHub](https://github.com/Priyanka-meena85)
+- [LinkedIn](https://www.linkedin.com/in/priyanka-meena-012939255/)
+
+## Optional
+- [Sitemap](https://priyanka-meena-portfolio-xgl3.vercel.app/sitemap.xml)
