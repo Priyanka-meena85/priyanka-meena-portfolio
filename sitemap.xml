@@ -5,7 +5,55 @@
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
-    <image:image><image:loc>https://priyanka-meena-portfolio-xgl3.vercel.app/og-preview.jpg</image:loc><image:title>Priyanka Meena � Full-Stack Software Engineer</image:title></image:image>
+    <image:image><image:loc>https://priyanka-meena-portfolio-xgl3.vercel.app/og-preview.jpg</image:loc><image:title>Priyanka Meena — Full-Stack Software Engineer</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://priyanka-meena-portfolio-xgl3.vercel.app/projects/kaammitra</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://priyanka-meena-portfolio-xgl3.vercel.app/kaammitra.jpg</image:loc><image:title>KaamMitra — Bharat-First Service Marketplace</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://priyanka-meena-portfolio-xgl3.vercel.app/projects/the-optical-hub</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://priyanka-meena-portfolio-xgl3.vercel.app/theopticalhub.jpg</image:loc><image:title>The Optical Hub — Eyewear &amp; Vision Care Platform</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://priyanka-meena-portfolio-xgl3.vercel.app/projects/aroclin</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://priyanka-meena-portfolio-xgl3.vercel.app/clinic-demo.jpg</image:loc><image:title>AroClin — Multi-Speciality Clinic &amp; OPD Portal</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://priyanka-meena-portfolio-xgl3.vercel.app/projects/rentmitra</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://priyanka-meena-portfolio-xgl3.vercel.app/rentmitra.jpg</image:loc><image:title>RentMitraa — Zero-Brokerage Verified Rentals</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://priyanka-meena-portfolio-xgl3.vercel.app/projects/forgeflow</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://priyanka-meena-portfolio-xgl3.vercel.app/forgeflow.jpg</image:loc><image:title>ForgeFlow — Enterprise Industrial SEO &amp; AEO Engine</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://priyanka-meena-portfolio-xgl3.vercel.app/projects/restonexa</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://priyanka-meena-portfolio-xgl3.vercel.app/restrosutra.jpg</image:loc><image:title>RestoNexa — Complete Restaurant OS</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://priyanka-meena-portfolio-xgl3.vercel.app/projects/ai-content-automation</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://priyanka-meena-portfolio-xgl3.vercel.app/Priyanka_Meena_Frontend_Resume.pdf</loc>
